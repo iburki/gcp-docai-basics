@@ -1,0 +1,1945 @@
+<title>The Prop Shop — Animatronic Build Order</title>
+
+<style>
+/* ============================================================
+   THE PROP SHOP — build order sheet
+   Carnival show poster x engineering work order
+   ============================================================ */
+
+:root {
+  /* --- ink & ground: warm, grimy, workshop-at-night --- */
+  --char:      #15110E;
+  --char-2:    #1E1915;
+  --char-3:    #272019;
+  --bone:      #E2DACA;
+  --bone-2:    #D4C9B4;
+  --bone-3:    #C2B69E;
+
+  --oxblood:   #93281D;
+  --oxblood-lo:#6E1D15;
+  --ember:     #D98A2B;
+  --verdigris: #4F8375;
+
+  /* neutrals carry a red-brown bias — chosen, not inherited */
+  --ash-1:     #8B7F72;
+  --ash-2:     #6B6055;
+
+  /* semantic (separate from the accent) */
+  --warn:      #C8862A;
+  --danger:    #93281D;
+  --ok:        #4F8375;
+
+  /* --- tokens: light ("the paper") --- */
+  --ground:      var(--bone);
+  --surface:     #EDE7DA;
+  --surface-2:   #DCD3C0;
+  --rule:        #B8AC94;
+  --rule-soft:   #CCC2AC;
+  --ink:         #211B15;
+  --ink-2:       #4A4038;
+  --ink-3:       #766A5B;
+  --accent:      var(--oxblood);
+  --accent-ink:  #FFF6E9;
+  --live:        #A9631A;
+  --cold:        #3D6E61;
+  --stamp:       rgba(147, 40, 29, 0.13);
+  --grain:       0.055;
+  --shadow:      0 1px 0 rgba(33,27,21,.06), 0 12px 28px -18px rgba(33,27,21,.5);
+
+  /* type roles */
+  --face-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --face-label:   "Arial Narrow", "Helvetica Neue Condensed", "Liberation Sans Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --face-data:    ui-monospace, SFMono-Regular, Menlo, Consolas, "Cascadia Mono", "Liberation Mono", "Courier New", monospace;
+  --face-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", Helvetica, Arial, sans-serif;
+
+  /* scale */
+  --s-1: .5rem;  --s-2: .75rem; --s-3: 1rem;   --s-4: 1.5rem;
+  --s-5: 2rem;   --s-6: 3rem;   --s-7: 4.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground:     var(--char);
+    --surface:    var(--char-2);
+    --surface-2:  var(--char-3);
+    --rule:       #3B3229;
+    --rule-soft:  #2C2520;
+    --ink:        #E7DFCF;
+    --ink-2:      #B9AE9C;
+    --ink-3:      #8B7F72;
+    --accent:     #C4402F;
+    --accent-ink: #17110E;
+    --live:       var(--ember);
+    --cold:       #6BA396;
+    --stamp:      rgba(196, 64, 47, 0.16);
+    --grain:      0.09;
+    --shadow:     0 1px 0 rgba(0,0,0,.4), 0 14px 34px -20px #000;
+  }
+}
+/* the viewer's toggle must win in BOTH directions */
+:root[data-theme="dark"] {
+  --ground:#15110E; --surface:#1E1915; --surface-2:#272019;
+  --rule:#3B3229; --rule-soft:#2C2520;
+  --ink:#E7DFCF; --ink-2:#B9AE9C; --ink-3:#8B7F72;
+  --accent:#C4402F; --accent-ink:#17110E; --live:#D98A2B; --cold:#6BA396;
+  --stamp:rgba(196,64,47,.16); --grain:.09;
+  --shadow:0 1px 0 rgba(0,0,0,.4), 0 14px 34px -20px #000;
+}
+:root[data-theme="light"] {
+  --ground:#E2DACA; --surface:#EDE7DA; --surface-2:#DCD3C0;
+  --rule:#B8AC94; --rule-soft:#CCC2AC;
+  --ink:#211B15; --ink-2:#4A4038; --ink-3:#766A5B;
+  --accent:#93281D; --accent-ink:#FFF6E9; --live:#A9631A; --cold:#3D6E61;
+  --stamp:rgba(147,40,29,.13); --grain:.055;
+  --shadow:0 1px 0 rgba(33,27,21,.06), 0 12px 28px -18px rgba(33,27,21,.5);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--face-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* paper grain — inline SVG turbulence, no external host */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: var(--grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- type ---------- */
+.eyebrow {
+  font-family: var(--face-label);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.mono { font-family: var(--face-data); font-variant-numeric: tabular-nums; }
+
+h1, h2, h3 { font-family: var(--face-display); text-wrap: balance; margin: 0; font-weight: 700; }
+h2 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); letter-spacing: -.015em; line-height: 1.15; }
+h3 { font-size: 1.05rem; letter-spacing: -.01em; }
+p  { margin: 0; max-width: 66ch; }
+
+a { color: var(--accent); }
+
+/* ---------- masthead: the show poster ---------- */
+.masthead {
+  position: relative; z-index: 1;
+  border-bottom: 2px solid var(--ink);
+  background: var(--surface);
+  padding: var(--s-5) var(--s-4) var(--s-4);
+}
+/* perforated top edge — this is a form torn off a pad */
+.masthead::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  background: repeating-linear-gradient(90deg,
+    var(--rule) 0 5px, transparent 5px 11px);
+}
+.masthead-inner {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; flex-wrap: wrap; gap: var(--s-4);
+  align-items: flex-end; justify-content: space-between;
+}
+.wordmark { display: flex; flex-direction: column; gap: .3rem; }
+.wordmark h1 {
+  font-size: clamp(2.1rem, 6.5vw, 4.1rem);
+  letter-spacing: -.035em;
+  line-height: .9;
+  color: var(--ink);
+  /* misregistered letterpress double-strike */
+  text-shadow: .045em .038em 0 var(--accent);
+}
+.wordmark .sub {
+  font-family: var(--face-label);
+  text-transform: uppercase; letter-spacing: .3em; font-size: .74rem;
+  font-weight: 700; color: var(--ink-3);
+}
+.docket {
+  font-family: var(--face-data); font-size: .74rem; color: var(--ink-3);
+  text-align: right; line-height: 1.7; font-variant-numeric: tabular-nums;
+}
+.docket b { color: var(--ink-2); font-weight: 700; }
+
+/* ---------- shell ---------- */
+.shell {
+  position: relative; z-index: 1;
+  max-width: 1280px; margin: 0 auto; padding: var(--s-5) var(--s-4) var(--s-7);
+  display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--s-6);
+  align-items: start;
+}
+@media (max-width: 940px) {
+  .shell { grid-template-columns: minmax(0,1fr); gap: var(--s-5); }
+}
+
+/* ---------- left rail: the rig ---------- */
+.rail { position: sticky; top: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
+@media (max-width: 940px) { .rail { position: static; } }
+
+.rig-card {
+  background: var(--surface); border: 1px solid var(--rule);
+  box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.rig-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--rule); background: var(--surface-2);
+}
+.rig-stage { position: relative; background:
+  linear-gradient(var(--rule-soft) 1px, transparent 1px) 0 0 / 100% 22px,
+  var(--surface); }
+.rig-stage svg { display: block; width: 100%; height: auto; }
+.rig-foot {
+  display: flex; gap: var(--s-2); padding: var(--s-2) var(--s-3);
+  border-top: 1px solid var(--rule); align-items: center; justify-content: space-between;
+}
+
+/* schematic strokes */
+.sk-bone   { stroke: var(--ink-2); stroke-width: 4; stroke-linecap: round; fill: none; }
+.sk-head   { stroke: var(--ink-2); stroke-width: 3; fill: var(--surface-2); }
+.sk-hair   { stroke: var(--ink-2); stroke-width: 2.5; fill: var(--surface-2); stroke-linejoin: round; }
+.sk-base   { stroke: var(--ink-2); stroke-width: 3; fill: var(--surface-2); }
+.sk-ghost  { stroke: var(--rule); stroke-width: 1.5; fill: none; stroke-dasharray: 3 4; }
+.sk-jaw    { stroke: var(--ink-2); stroke-width: 2.5; fill: var(--surface-2); stroke-linejoin: round; }
+.sk-hinge  { stroke: var(--rule); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.sk-socket { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.sk-note   { font-family: var(--face-data); font-size: 8.5px; fill: var(--ink-3); letter-spacing: .04em; }
+.sk-eye    { fill: var(--ink-3); transition: fill .18s; }
+
+.joint { fill: var(--surface); stroke: var(--rule); stroke-width: 2.5; transition: all .2s; }
+.joint.on { fill: var(--accent); stroke: var(--live); }
+.joint-ring { fill: none; stroke: var(--live); stroke-width: 1.5; opacity: 0; }
+.joint.on + .joint-ring { opacity: .55; }
+
+.trigger-viz { stroke: var(--cold); fill: none; stroke-width: 1.5; stroke-dasharray: 4 5; opacity: .8; }
+.trigger-fill { fill: var(--cold); opacity: .12; }
+
+/* eyes glow live */
+#rig[data-eyes="on"] .sk-eye { fill: var(--eyeglow, var(--live)); }
+#rig[data-eyes="on"] .eye-halo { opacity: .35; }
+.eye-halo { fill: var(--eyeglow, var(--live)); opacity: 0; transition: opacity .2s; }
+
+/* ---------- the scare: one orchestrated moment ---------- */
+#rig g[data-part] { transition: transform .35s cubic-bezier(.4,0,.2,1); }
+#g-pan   { transform-origin: 110px 150px; }
+#g-nod   { transform-origin: 110px 150px; }
+#g-jaw   { transform-origin: 110px 124px; }
+#g-armL  { transform-origin: 72px 152px; }
+#g-armR  { transform-origin: 148px 152px; }
+#g-lean  { transform-origin: 110px 250px; }
+#g-drop  { transform-origin: 110px 316px; }
+
+#rig.playing #g-pan[data-on]  { animation: pan 3.2s .5s both; }
+#rig.playing #g-nod[data-on]  { animation: nod 3.2s .9s both; }
+#rig.playing #g-jaw[data-on]  { animation: jaw .34s 1.3s 6 both; }
+#rig.playing #g-armL[data-on] { animation: armL 3.2s 1.1s both; }
+#rig.playing #g-armR[data-on] { animation: armR 3.2s 1.1s both; }
+#rig.playing #g-lean[data-on] { animation: lean 3.2s 1.5s both; }
+#rig.playing #g-drop[data-on] { animation: drop 3.2s .2s both; }
+#rig.playing .sk-eye          { animation: eyesnap 3.6s .3s both; }
+#rig.playing #strobe-flash[data-on] { animation: strobe 3.4s .6s both; }
+#rig.playing #fog-puff[data-on]     { animation: fog 2.6s 1.2s both; }
+
+@keyframes pan  { 0%,8%{transform:rotate(0)} 26%{transform:rotate(13deg)} 70%{transform:rotate(-11deg)} 100%{transform:rotate(0)} }
+@keyframes nod  { 0%{transform:translateY(0)} 22%{transform:translateY(6px) rotate(-4deg)} 60%{transform:translateY(-3px)} 100%{transform:translateY(0)} }
+@keyframes jaw  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+@keyframes armL { 0%{transform:rotate(0)} 35%{transform:rotate(38deg)} 80%{transform:rotate(30deg)} 100%{transform:rotate(0)} }
+@keyframes armR { 0%{transform:rotate(0)} 35%{transform:rotate(-38deg)} 80%{transform:rotate(-30deg)} 100%{transform:rotate(0)} }
+@keyframes lean { 0%{transform:rotate(0)} 30%{transform:rotate(-9deg)} 75%{transform:rotate(-6deg)} 100%{transform:rotate(0)} }
+@keyframes drop { 0%{transform:translateY(38px)} 30%{transform:translateY(38px)} 55%{transform:translateY(0)} 100%{transform:translateY(0)} }
+@keyframes eyesnap { 0%{opacity:.35} 8%{opacity:1} 100%{opacity:1} }
+@keyframes strobe { 0%,100%{opacity:0} 5%,15%,25%,35%{opacity:.85} 10%,20%,30%,40%{opacity:0} }
+@keyframes fog { 0%{opacity:0; transform:translateY(0) scale(.5)} 25%{opacity:.5} 100%{opacity:0; transform:translateY(-30px) scale(1.7)} }
+
+/* idle breath so the rail isn't dead, but quiet */
+#rig:not(.playing) .sk-eye { animation: idlepulse 4.5s ease-in-out infinite; }
+@keyframes idlepulse { 0%,100%{opacity:.5} 50%{opacity:.9} }
+
+@media (prefers-reduced-motion: reduce) {
+  #rig.playing g[data-on], #rig.playing .sk-eye,
+  #rig.playing #strobe-flash, #rig.playing #fog-puff,
+  #rig:not(.playing) .sk-eye { animation: none !important; }
+  #rig g[data-part] { transition: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+/* ---------- right column ---------- */
+.order { display: flex; flex-direction: column; gap: var(--s-5); min-width: 0; }
+
+.block { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+
+.block-head {
+  display: flex; align-items: baseline; gap: var(--s-3);
+  border-bottom: 2px solid var(--ink); padding-bottom: .45rem;
+}
+.block-head .idx {
+  font-family: var(--face-data); font-size: .72rem; font-weight: 700;
+  color: var(--accent-ink); background: var(--accent);
+  padding: .12rem .42rem; letter-spacing: .06em; flex: none;
+}
+.block-head h2 { flex: 1; }
+.block-head .hint { font-family: var(--face-label); text-transform: uppercase;
+  letter-spacing: .14em; font-size: .68rem; color: var(--ink-3); text-align: right; }
+
+/* ---------- controls ---------- */
+.field { display: flex; flex-direction: column; gap: var(--s-2); }
+.field > .eyebrow { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-2); }
+.field .req { color: var(--ink-3); letter-spacing: .04em; text-transform: none; font-family: var(--face-data); font-size: .7rem; }
+
+.name-row { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+input[type="text"] {
+  flex: 1 1 220px; min-width: 0;
+  font-family: var(--face-display); font-size: 1.35rem; font-weight: 700;
+  letter-spacing: -.015em;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--rule); border-bottom: 2px solid var(--ink);
+  padding: .5rem .7rem;
+}
+input[type="text"]::placeholder { color: var(--ink-3); font-weight: 400; font-style: italic; }
+
+button {
+  font-family: var(--face-label); text-transform: uppercase; letter-spacing: .12em;
+  font-size: .74rem; font-weight: 700;
+  border: 1px solid var(--ink); background: var(--surface); color: var(--ink);
+  padding: .55rem .9rem; cursor: pointer;
+  transition: background .15s, color .15s, transform .08s;
+}
+button:hover { background: var(--ink); color: var(--ground); }
+button:active { transform: translateY(1px); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.primary:hover { background: var(--oxblood-lo); border-color: var(--oxblood-lo); color: #FFF6E9; }
+button.ghost { border-color: var(--rule); color: var(--ink-2); }
+button.ghost:hover { background: var(--surface-2); color: var(--ink); }
+
+:where(a, button, input, .chip, [tabindex]):focus-visible {
+  outline: 2px solid var(--live); outline-offset: 2px;
+}
+
+/* selection chips */
+.chips { display: grid; gap: .5rem; }
+.chips.theme-grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); }
+.chips.tight { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.chips.wide  { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+.chip {
+  position: relative; display: flex; flex-direction: column; gap: .1rem;
+  border: 1px solid var(--rule); background: var(--surface);
+  padding: .55rem .65rem .6rem; cursor: pointer;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+  min-width: 0;
+}
+.chip:hover { border-color: var(--ink-3); }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.chip .t {
+  font-family: var(--face-display); font-weight: 700; font-size: .96rem;
+  letter-spacing: -.01em; line-height: 1.2; color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.chip .d {
+  font-family: var(--face-label); text-transform: uppercase; letter-spacing: .1em;
+  font-size: .63rem; color: var(--ink-3); line-height: 1.4;
+}
+.chip .swatch {
+  position: absolute; top: .55rem; right: .55rem;
+  width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 1px var(--rule);
+}
+.chip:has(input:checked) {
+  border-color: var(--accent); background: var(--surface-2);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.chip:has(input:checked) .d { color: var(--ink-2); }
+.chip:has(input:focus-visible) { outline: 2px solid var(--live); outline-offset: 2px; }
+.chip .lvl {
+  font-family: var(--face-data); font-size: .62rem; color: var(--ink-3);
+  letter-spacing: .04em; margin-top: .15rem;
+}
+
+/* ---------- spec card ---------- */
+.spec {
+  border: 2px solid var(--ink); background: var(--surface);
+  box-shadow: var(--shadow); position: relative; overflow: hidden;
+}
+.spec-top { padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--rule); position: relative; }
+.spec-top::after { /* rubber stamp, kept clear of the copy */
+  content: "BUILD ORDER"; position: absolute; right: 8px; bottom: 6px;
+  font-family: var(--face-display); font-weight: 700; font-size: 1.9rem;
+  letter-spacing: -.02em; color: var(--stamp); transform: rotate(-13deg);
+  pointer-events: none; white-space: nowrap;
+}
+/* stop the copy before it reaches the stamp */
+.spec-name, .spec-tag { max-width: min(100%, 44ch); }
+.spec-name {
+  font-family: var(--face-display); font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.5rem); letter-spacing: -.03em; line-height: 1.05;
+  color: var(--ink); position: relative; z-index: 1;
+}
+.spec-tag { font-style: italic; color: var(--ink-2); margin-top: .2rem; position: relative; z-index: 1; }
+.spec-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.stat { padding: var(--s-2) var(--s-3); border-right: 1px solid var(--rule-soft); min-width: 0; }
+.stat:last-child { border-right: 0; }
+.stat .k { font-family: var(--face-label); text-transform: uppercase; letter-spacing: .13em;
+  font-size: .62rem; color: var(--ink-3); }
+.stat .v { font-family: var(--face-data); font-size: 1.18rem; font-weight: 700;
+  color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.stat .v small { font-size: .72rem; font-weight: 400; color: var(--ink-3); letter-spacing: 0; }
+
+/* meters */
+.meter { display: flex; gap: 3px; margin-top: .3rem; }
+.meter i {
+  width: 100%; height: 7px; background: var(--rule-soft);
+  border: 1px solid var(--rule); flex: 1;
+}
+.meter i.f { background: var(--accent); border-color: var(--accent); }
+.meter.cold i.f { background: var(--cold); border-color: var(--cold); }
+.meter.warm i.f { background: var(--live); border-color: var(--live); }
+
+/* ---------- tables ---------- */
+.tablewrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: .875rem; }
+caption {
+  text-align: left; padding: .55rem .75rem; background: var(--surface-2);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--face-label); text-transform: uppercase; letter-spacing: .14em;
+  font-size: .68rem; font-weight: 700; color: var(--ink-2);
+}
+th, td { padding: .42rem .75rem; text-align: left; vertical-align: top; }
+thead th {
+  font-family: var(--face-label); text-transform: uppercase; letter-spacing: .12em;
+  font-size: .64rem; color: var(--ink-3); font-weight: 700;
+  border-bottom: 1px solid var(--rule); white-space: nowrap;
+}
+tbody tr + tr td { border-top: 1px solid var(--rule-soft); }
+tbody tr.group-row td {
+  background: var(--surface-2); font-family: var(--face-label);
+  text-transform: uppercase; letter-spacing: .14em; font-size: .66rem;
+  font-weight: 700; color: var(--ink-2); border-top: 1px solid var(--rule);
+}
+td.num, th.num { text-align: right; font-family: var(--face-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.part { font-weight: 600; }
+td.why { color: var(--ink-3); font-size: .82rem; }
+tfoot td {
+  border-top: 2px solid var(--ink); font-family: var(--face-data); font-weight: 700;
+  background: var(--surface-2); font-variant-numeric: tabular-nums;
+}
+.tag {
+  display: inline-block; font-family: var(--face-label); text-transform: uppercase;
+  letter-spacing: .1em; font-size: .58rem; font-weight: 700;
+  padding: .05rem .3rem; border: 1px solid currentColor; margin-left: .35rem;
+  vertical-align: 1px;
+}
+.tag.reuse { color: var(--cold); }
+.tag.adult { color: var(--danger); }
+
+/* timing sheet */
+.sheet { border: 1px solid var(--rule); background: var(--surface); overflow-x: auto; }
+.beat {
+  display: grid; grid-template-columns: 62px 92px minmax(0,1fr);
+  gap: var(--s-2); padding: .4rem .75rem; align-items: baseline;
+  min-width: 460px;
+}
+.beat + .beat { border-top: 1px solid var(--rule-soft); }
+.beat .t { font-family: var(--face-data); font-variant-numeric: tabular-nums;
+  font-weight: 700; color: var(--accent); font-size: .84rem; }
+.beat .l { font-family: var(--face-label); text-transform: uppercase; letter-spacing: .12em;
+  font-size: .64rem; color: var(--ink-3); font-weight: 700; }
+.beat .c { font-size: .88rem; }
+.beat.key { background: var(--surface-2); }
+.beat.key .c { font-weight: 600; }
+
+/* code */
+pre {
+  margin: 0; padding: var(--s-3); overflow-x: auto;
+  background: var(--char); color: #D9CFBC; border: 1px solid var(--rule);
+  font-family: var(--face-data); font-size: .78rem; line-height: 1.6; tab-size: 2;
+}
+:root[data-theme="light"] pre, :root:not([data-theme]) pre { border-color: var(--ink); }
+pre .c1 { color: #7E7161; }        /* comment */
+pre .k1 { color: #D98A2B; }        /* keyword */
+pre .s1 { color: #86B0A4; }        /* string  */
+pre .n1 { color: #C4776C; }        /* number  */
+
+.codehead {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--s-2);
+  padding: .4rem .75rem; background: var(--surface-2); border: 1px solid var(--rule); border-bottom: 0;
+}
+.codehead .eyebrow { color: var(--ink-2); }
+
+/* directions */
+.phase { border: 1px solid var(--rule); background: var(--surface); }
+.phase + .phase { border-top: 0; }
+.phase-head {
+  display: flex; align-items: baseline; gap: var(--s-3); padding: .6rem .85rem;
+  background: var(--surface-2); border-bottom: 1px solid var(--rule);
+}
+.phase-head .n {
+  font-family: var(--face-data); font-weight: 700; font-size: .95rem;
+  color: var(--accent); flex: none; font-variant-numeric: tabular-nums;
+}
+.phase-head h3 { flex: 1; min-width: 0; }
+.phase-head .meta { font-family: var(--face-data); font-size: .7rem; color: var(--ink-3); white-space: nowrap; }
+.phase ol { margin: 0; padding: .7rem .85rem .85rem 2.4rem; display: flex; flex-direction: column; gap: .55rem; }
+.phase li { padding-left: .2rem; }
+.phase li::marker { font-family: var(--face-data); font-size: .8rem; color: var(--ink-3); }
+.phase li b { color: var(--ink); }
+.phase li .tip {
+  display: block; margin-top: .2rem; font-size: .84rem; color: var(--ink-3);
+  border-left: 2px solid var(--rule); padding-left: .55rem;
+}
+
+/* safety */
+.safety { border: 2px solid var(--danger); background: var(--surface); }
+.safety-head {
+  display: flex; align-items: center; gap: var(--s-2); padding: .55rem .85rem;
+  background: var(--danger); color: #FFF6E9;
+}
+.safety-head .eyebrow { color: #FFF6E9; letter-spacing: .2em; }
+.safety ul { margin: 0; padding: .75rem .85rem .85rem 1.9rem; display: flex; flex-direction: column; gap: .5rem; }
+.safety li::marker { color: var(--danger); }
+.safety li b { color: var(--ink); }
+
+.note {
+  border-left: 3px solid var(--cold); padding: .5rem .75rem;
+  background: var(--surface); color: var(--ink-2); font-size: .9rem;
+}
+.note b { color: var(--ink); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+.saved { font-family: var(--face-data); font-size: .72rem; color: var(--cold); opacity: 0; transition: opacity .3s; }
+.saved.on { opacity: 1; }
+
+footer {
+  position: relative; z-index: 1;
+  border-top: 2px solid var(--ink); background: var(--surface);
+  padding: var(--s-4); margin-top: var(--s-5);
+}
+footer .inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap;
+  gap: var(--s-3); justify-content: space-between; align-items: baseline; }
+
+/* ---------- print: he should be able to take this to the bench ---------- */
+@media print {
+  :root { --ground:#fff; --surface:#fff; --surface-2:#f2efe8; --ink:#000; --ink-2:#333; --ink-3:#666;
+          --rule:#999; --rule-soft:#ccc; --accent:#8a2418; --accent-ink:#fff; --stamp:transparent; }
+  body::before, .rail, .controls-block, .actions, footer { display: none !important; }
+  .shell { grid-template-columns: 1fr; padding: 0; gap: 1.2rem; }
+  .masthead { padding: .5rem 0; }
+  pre { background: #fff; color: #000; border: 1px solid #999; }
+  .phase, .spec, .tablewrap, .sheet, .safety { break-inside: avoid; }
+  .block { break-inside: avoid-page; }
+}
+</style>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="wordmark">
+      <span class="sub">The Prop Shop &middot; Fabrication Dept.</span>
+      <h1>Animatronic<br>Build Order</h1>
+    </div>
+    <div class="docket">
+      <div>FORM <b>PS&#8209;13</b> &middot; REV <b>4</b></div>
+      <div>ORDER NO. <b id="docket-no">&mdash;</b></div>
+      <div>DATE <b id="docket-date">&mdash;</b></div>
+      <div>SHOP <b>ONE (1) BUILDER</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <!-- ======================= LEFT RAIL: THE RIG ======================= -->
+  <aside class="rail">
+    <div class="rig-card">
+      <div class="rig-head">
+        <span class="eyebrow">Rig Schematic</span>
+        <span class="eyebrow mono" id="rig-axes">0 AXES</span>
+      </div>
+      <div class="rig-stage">
+        <svg id="rig" viewBox="0 0 220 340" role="img" aria-labelledby="rig-title rig-desc">
+          <title id="rig-title">Armature schematic</title>
+          <desc id="rig-desc">A front view of the prop's frame. Joints light up for each motion you select, and the trigger's detection zone is drawn on the floor.</desc>
+
+          <!-- trigger visualization (swapped by JS) -->
+          <g id="trigger-viz"></g>
+
+          <!-- floor -->
+          <line x1="18" y1="316" x2="202" y2="316" class="sk-ghost"/>
+
+          <g id="g-drop" data-part="drop">
+            <!-- stand post -->
+            <path d="M110 250 L110 316" class="sk-bone"/>
+            <g id="g-lean" data-part="lean">
+              <!-- spine + shoulders -->
+              <path d="M110 250 L110 150" class="sk-bone"/>
+              <path d="M72 152 L148 152" class="sk-bone"/>
+
+              <g id="g-armL" data-part="armL">
+                <path d="M72 152 L62 194 L67 222" class="sk-bone"/>
+                <circle cx="67" cy="226" r="5" class="sk-head"/>
+              </g>
+              <g id="g-armR" data-part="armR">
+                <path d="M148 152 L158 194 L153 222" class="sk-bone"/>
+                <circle cx="153" cy="226" r="5" class="sk-head"/>
+              </g>
+
+              <g id="g-nod" data-part="nod">
+                <g id="g-pan" data-part="pan">
+                  <!-- headwear sits BEHIND the skull so it reads as one silhouette -->
+                  <g id="headwear"></g>
+                  <!-- skull: an ellipse, not a circle — a circle reads as a snowman -->
+                  <ellipse cx="110" cy="112" rx="27" ry="31" class="sk-head"/>
+                  <!-- deep-set eyes -->
+                  <circle class="eye-halo" cx="99" cy="105" r="8"/>
+                  <circle class="eye-halo" cx="121" cy="105" r="8"/>
+                  <circle class="sk-eye" cx="99" cy="105" r="3.4"/>
+                  <circle class="sk-eye" cx="121" cy="105" r="3.4"/>
+                  <!-- jaw: a hinged plate, not a mouth -->
+                  <g id="g-jaw" data-part="jaw">
+                    <path d="M85 124 Q87 140 110 143 Q133 140 135 124 Z" class="sk-jaw"/>
+                  </g>
+                  <line x1="85" y1="124" x2="135" y2="124" class="sk-hinge"/>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- base plate -->
+          <rect x="62" y="316" width="96" height="9" class="sk-base"/>
+
+          <!-- fog + strobe overlays -->
+          <ellipse id="fog-puff" cx="110" cy="310" rx="30" ry="10" fill="var(--cold)" opacity="0"/>
+          <rect id="strobe-flash" x="0" y="0" width="220" height="340" fill="var(--live)" opacity="0"/>
+
+          <!-- joints -->
+          <circle class="joint" id="j-neck" cx="110" cy="150" r="6"/><circle class="joint-ring" cx="110" cy="150" r="11"/>
+          <circle class="joint" id="j-shL"  cx="72"  cy="152" r="6"/><circle class="joint-ring" cx="72" cy="152" r="11"/>
+          <circle class="joint" id="j-shR"  cx="148" cy="152" r="6"/><circle class="joint-ring" cx="148" cy="152" r="11"/>
+          <circle class="joint" id="j-hip"  cx="110" cy="250" r="6"/><circle class="joint-ring" cx="110" cy="250" r="11"/>
+
+          <text class="sk-note" id="lbl-height" x="176" y="200">—</text>
+          <text class="sk-note" x="176" y="212">TALL</text>
+        </svg>
+      </div>
+      <div class="rig-foot">
+        <button type="button" class="primary" id="play">▶ Preview the scare</button>
+        <span class="eyebrow mono" id="rig-cost">$0</span>
+      </div>
+    </div>
+    <p class="note"><b>Joints light up</b> as you add motion. Every lit joint is one servo or motor you'll have to buy, mount, wire, and program — so pick the two or three that sell the scare, not all six.</p>
+  </aside>
+
+  <!-- ======================= RIGHT: THE ORDER ======================= -->
+  <main class="order">
+
+    <!-- ---------- CONTROLS ---------- -->
+    <section class="block controls-block">
+      <div class="block-head">
+        <span class="idx">SEC A</span>
+        <h2>Design the prop</h2>
+        <span class="hint">Everything below rebuilds<br>as you choose</span>
+      </div>
+
+      <div class="field">
+        <span class="eyebrow">Prop name <span class="req">shows on the spec card</span></span>
+        <div class="name-row">
+          <label for="propname" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Prop name</label>
+          <input type="text" id="propname" placeholder="Name your monster…" autocomplete="off" spellcheck="false">
+          <button type="button" class="ghost" id="rollname">🎲 Roll a name</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="eyebrow">Theme <span class="req">sets the skin, the sound, and the eye color</span></span>
+        <div class="chips theme-grid" id="themes" role="radiogroup" aria-label="Theme"></div>
+      </div>
+
+      <div class="field">
+        <span class="eyebrow">Scale <span class="req">drives frame, torque, and cost</span></span>
+        <div class="chips tight" id="scales" role="radiogroup" aria-label="Scale"></div>
+      </div>
+
+      <div class="field">
+        <span class="eyebrow">Motion <span class="req">pick 2–3 &middot; each one is a real servo</span></span>
+        <div class="chips wide" id="motions"></div>
+      </div>
+
+      <div class="field">
+        <span class="eyebrow">Effects</span>
+        <div class="chips wide" id="effects"></div>
+      </div>
+
+      <div class="field">
+        <span class="eyebrow">Trigger <span class="req">what sets it off</span></span>
+        <div class="chips wide" id="triggers" role="radiogroup" aria-label="Trigger"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="surprise">🎃 Surprise me</button>
+        <button type="button" class="ghost" id="reset">Start over</button>
+        <span class="saved" id="saved">saved</span>
+      </div>
+    </section>
+
+    <!-- ---------- SPEC ---------- -->
+    <section class="block">
+      <div class="block-head">
+        <span class="idx">SEC B</span>
+        <h2>The spec</h2>
+        <span class="hint" id="spec-hint">&mdash;</span>
+      </div>
+      <div class="spec">
+        <div class="spec-top">
+          <div class="spec-name" id="spec-name">Untitled Prop</div>
+          <div class="spec-tag" id="spec-tag">Pick a theme to start the order.</div>
+        </div>
+        <div class="spec-grid" id="spec-stats"></div>
+      </div>
+      <p class="note" id="spec-note"></p>
+    </section>
+
+    <!-- ---------- BOM ---------- -->
+    <section class="block">
+      <div class="block-head">
+        <span class="idx">SEC C</span>
+        <h2>Bill of materials</h2>
+        <span class="hint">Prices are ballpark<br>US retail, 2026</span>
+      </div>
+      <div class="tablewrap">
+        <table id="bom">
+          <caption id="bom-cap">Shopping list</caption>
+          <thead>
+            <tr>
+              <th class="num">Qty</th>
+              <th>Part</th>
+              <th>What it's for</th>
+              <th class="num">Ea.</th>
+              <th class="num">Line</th>
+            </tr>
+          </thead>
+          <tbody id="bom-body"></tbody>
+          <tfoot id="bom-foot"></tfoot>
+        </table>
+      </div>
+      <p class="note"><b>Before you buy anything:</b> check the box of parts you already have. Prop builders keep a junk bin — old servos, wall warts, speakers, extension cords, a broken Spirit prop with a good motor still in it. A dead animatronic from a yard sale is the cheapest parts source there is.</p>
+    </section>
+
+    <!-- ---------- SHOW SEQUENCE ---------- -->
+    <section class="block">
+      <div class="block-head">
+        <span class="idx">SEC D</span>
+        <h2>The show sequence</h2>
+        <span class="hint">Timing is the scare</span>
+      </div>
+      <div class="sheet" id="sequence"></div>
+      <p class="note"><b>Why the pause matters.</b> The scariest beat in any Spirit prop is the half-second of nothing after the trigger fires. The guest hears the click, looks, and <em>then</em> it moves. Cut that delay and you get a toy; stretch it too far and they walk past. Tune it on real people and keep the version that makes someone swear.</p>
+    </section>
+
+    <!-- ---------- WIRING ---------- -->
+    <section class="block">
+      <div class="block-head">
+        <span class="idx">SEC E</span>
+        <h2>Wiring &amp; pin map</h2>
+        <span class="hint">Arduino Nano / Uno</span>
+      </div>
+      <div class="tablewrap">
+        <table id="pins">
+          <caption>Controller connections</caption>
+          <thead>
+            <tr><th>Pin</th><th>Goes to</th><th>Notes</th></tr>
+          </thead>
+          <tbody id="pin-body"></tbody>
+        </table>
+      </div>
+      <div class="note" id="power-note"></div>
+    </section>
+
+    <!-- ---------- CODE ---------- -->
+    <section class="block">
+      <div class="block-head">
+        <span class="idx">SEC F</span>
+        <h2>Starter code</h2>
+        <span class="hint">Arduino IDE &middot; C++</span>
+      </div>
+      <div class="codehead">
+        <span class="eyebrow" id="sketch-name">sketch.ino</span>
+        <button type="button" class="ghost" id="copycode">Copy sketch</button>
+      </div>
+      <pre id="code"><code></code></pre>
+      <p class="note">This compiles and runs the sequence above, but the numbers are a starting point. <b>Every servo's usable range is different</b> — find yours with a test sweep before you bolt anything to the frame, and never let a servo push against a joint that can't move. A stalled servo gets hot enough to burn you.</p>
+    </section>
+
+    <!-- ---------- DIRECTIONS ---------- -->
+    <section class="block">
+      <div class="block-head">
+        <span class="idx">SEC G</span>
+        <h2>Build directions</h2>
+        <span class="hint" id="dir-hint">&mdash;</span>
+      </div>
+      <div id="phases"></div>
+    </section>
+
+    <!-- ---------- SAFETY ---------- -->
+    <section class="block">
+      <div class="block-head">
+        <span class="idx">SEC H</span>
+        <h2>Shop safety</h2>
+        <span class="hint">Read before you cut</span>
+      </div>
+      <div class="safety">
+        <div class="safety-head"><span class="eyebrow">Adult required for the starred steps</span></div>
+        <ul id="safety-list"></ul>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="primary" id="print">🖨 Print the build order</button>
+      <button type="button" class="ghost" id="copyall">Copy as text</button>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <span class="eyebrow">The Prop Shop &middot; Form PS-13</span>
+    <span class="eyebrow" id="foot-summary">&mdash;</span>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+/* =============================================================
+   CATALOG — real parts, ballpark US retail prices in whole dollars
+   ============================================================= */
+
+const P = {
+  // frame
+  pvc:        { n: '1/2" PVC pipe, 10 ft length',       c: 5,  g: 'Frame' },
+  pvcfit:     { n: '1/2" PVC tees & elbows (asst.)',    c: 1,  g: 'Frame' },
+  pvcflange:  { n: '1/2" PVC floor flange',             c: 4,  g: 'Frame' },
+  cement:     { n: 'PVC cement, small can',             c: 6,  g: 'Frame' },
+  plywood:    { n: '3/4" plywood base, cut to size',    c: 16, g: 'Frame' },
+  lumber:     { n: '1x3 pine furring strip, 8 ft',      c: 4,  g: 'Frame' },
+  screws:     { n: '#8 wood screws, 1-1/4" (box)',      c: 7,  g: 'Frame' },
+  wire:       { n: 'Chicken wire, 2 ft x 10 ft roll',   c: 13, g: 'Frame' },
+  noodle:     { n: 'Pool noodles (bulk arms/torso)',    c: 2,  g: 'Frame' },
+  zip:        { n: 'Zip ties, 100 ct',                  c: 6,  g: 'Frame' },
+  gtape:      { n: 'Gorilla / duct tape roll',          c: 7,  g: 'Frame' },
+  sandbag:    { n: 'Sandbag or 25 lb weight plate',     c: 12, g: 'Frame' },
+
+  // motion
+  sg90:       { n: 'SG90 micro servo (9 g)',            c: 3,  g: 'Motion' },
+  mg996:      { n: 'MG996R metal-gear servo',           c: 9,  g: 'Motion' },
+  ds3218:     { n: 'DS3218 20 kg-cm servo',             c: 17, g: 'Motion' },
+  wiper:      { n: '12 V windshield wiper motor',       c: 24, g: 'Motion' },
+  linkage:    { n: 'Wiper motor crank arm + linkage',   c: 10, g: 'Motion' },
+  horn:       { n: 'Aluminum servo horn set',           c: 7,  g: 'Motion' },
+  bracket:    { n: 'Servo mounting bracket + bearing',  c: 5,  g: 'Motion' },
+  lazysusan:  { n: '6" lazy-susan bearing (head pan)',  c: 9,  g: 'Motion' },
+  spring:     { n: 'Return springs, assorted',          c: 6,  g: 'Motion' },
+  rod:        { n: '1/8" steel rod, 36" (pushrods)',    c: 5,  g: 'Motion' },
+
+  // electronics
+  nano:       { n: 'Arduino Nano (or Uno) + USB cable', c: 10, g: 'Electronics' },
+  pca:        { n: 'PCA9685 16-ch servo driver board',  c: 7,  g: 'Electronics' },
+  pir:        { n: 'HC-SR501 PIR motion sensor',        c: 3,  g: 'Electronics' },
+  mat:        { n: 'Pressure mat switch (or DIY foil)', c: 14, g: 'Electronics' },
+  remote:     { n: '433 MHz remote + receiver pair',    c: 11, g: 'Electronics' },
+  dfplayer:   { n: 'DFPlayer Mini MP3 module',          c: 5,  g: 'Electronics' },
+  sd:         { n: 'microSD card, 8 GB',                c: 7,  g: 'Electronics' },
+  amp:        { n: 'PAM8403 3 W amplifier board',       c: 4,  g: 'Electronics' },
+  amp20:      { n: 'TPA3116 50 W amplifier board',      c: 12, g: 'Electronics' },
+  spk:        { n: '3 W 4 ohm speaker',                 c: 4,  g: 'Electronics' },
+  spk20:      { n: '6.5" 40 W outdoor speaker',         c: 22, g: 'Electronics' },
+  relay:      { n: '5 V relay module, opto-isolated',   c: 5,  g: 'Electronics' },
+  mosfet:     { n: 'IRLZ44N logic-level MOSFET (2 ct)', c: 4,  g: 'Electronics' },
+  led:        { n: '5 mm LEDs + resistors, asst.',      c: 5,  g: 'Electronics' },
+  ring:       { n: 'WS2812B 12-LED ring (x2, eyes)',    c: 9,  g: 'Electronics' },
+  psu5:       { n: '5 V 10 A power supply, sealed',     c: 16, g: 'Electronics' },
+  psu12:      { n: '12 V 10 A power supply, sealed',    c: 19, g: 'Electronics' },
+  buck:       { n: 'LM2596 buck converter (12→5 V)',    c: 5,  g: 'Electronics' },
+  fuse:       { n: 'Inline blade fuse holder + fuses',  c: 6,  g: 'Electronics' },
+  jumper:     { n: 'Dupont jumper wires, 120 ct',       c: 7,  g: 'Electronics' },
+  perf:       { n: 'Perfboard + screw terminals',       c: 8,  g: 'Electronics' },
+  hookup:     { n: '22 AWG stranded hookup wire, 6 ct', c: 12, g: 'Electronics' },
+  heat:       { n: 'Heat-shrink tubing kit',            c: 7,  g: 'Electronics' },
+  box:        { n: 'Weatherproof project box, IP65',    c: 12, g: 'Electronics' },
+  gfci:       { n: 'Outdoor extension cord, 12/3',      c: 18, g: 'Electronics' },
+  toggle:     { n: 'Toggle switch + panel mount',       c: 5,  g: 'Electronics' },
+  fog:        { n: '400 W fog machine w/ remote jack',  c: 42, g: 'Electronics' },
+  strobe:     { n: 'LED strobe light, 120 V',           c: 16, g: 'Electronics' },
+
+  // skin & finish
+  mask:       { n: 'Latex mask (theme)',                c: 27, g: 'Skin & Finish' },
+  hands:      { n: 'Latex prop hands, pair',            c: 15, g: 'Skin & Finish' },
+  mud:        { n: 'Joint compound + latex paint (mud)',c: 18, g: 'Skin & Finish' },
+  burlap:     { n: 'Burlap, 3 yd',                      c: 12, g: 'Skin & Finish' },
+  cheese:     { n: 'Cheesecloth, 2 yd (for aging)',     c: 8,  g: 'Skin & Finish' },
+  costume:    { n: 'Thrift-store costume / robe',       c: 20, g: 'Skin & Finish' },
+  acrylic:    { n: 'Acrylic craft paint set',           c: 14, g: 'Skin & Finish' },
+  spray:      { n: 'Flat black + rust spray paint',     c: 11, g: 'Skin & Finish' },
+  glue:       { n: 'Hot glue gun + 50 sticks',          c: 14, g: 'Skin & Finish' },
+  moss:       { n: 'Spanish moss / fake hair',          c: 8,  g: 'Skin & Finish' },
+  clear:      { n: 'Clear matte sealer spray',          c: 9,  g: 'Skin & Finish' },
+  props:      { n: 'Signature prop (theme)',            c: 14, g: 'Skin & Finish' }
+};
+
+/* ---------------- THEMES ---------------- */
+const THEMES = {
+  clown: {
+    label: 'Harlequin Rot', kind: 'Sideshow',
+    tag: 'A carnival barker that stopped being funny about forty years ago.',
+    eye: '#8FBF3F',
+    names: [['Grinner','Boffo','Pockets','Jangle','Chuckles'],['the Rot','the Second','in the Walls','Never-Laughs','of Tent Nine']],
+    skin: ['Latex clown mask, greasepaint cracked with a wash of raw umber','Ruffled collar cut from a thrift-store tablecloth','Fingerless gloves, one balloon animal left deflated'],
+    prop: 'Deflated balloon animal + a rusted bicycle horn',
+    sound: 'Music-box waltz, slowing and detuning, then a single wet laugh',
+    move: 'the slow head tilt — then the jaw snaps',
+    headwear: '<circle cx="80" cy="102" r="12" class="sk-hair"/><circle cx="140" cy="102" r="12" class="sk-hair"/><circle cx="110" cy="76" r="10" class="sk-hair"/>'
+  },
+  scarecrow: {
+    label: 'Hollow Harvest', kind: 'Field',
+    tag: 'Something got hung on the post to scare crows. The crows are fine. You should go.',
+    eye: '#D98A2B',
+    names: [['Threadbare','Stitch','Old Sackcloth','The Reaper of','Husk'],['Jack','in the Rows','Harvest','of Marrow Field','the Patient']],
+    skin: ['Burlap sack head, hand-stitched mouth, straw bursting at the neck','Flannel and overalls, soaked in tea and dried for real weathering','Straw stuffing zip-tied at every cuff so it never falls out'],
+    prop: 'Bent sickle + a lantern with a flicker bulb',
+    sound: 'Crows, a rope creaking under load, then one dry inhale',
+    move: 'the slow rise from slumped to full height',
+    headwear: '<ellipse cx="110" cy="90" rx="45" ry="7" class="sk-hair"/><path d="M92 90 L96 60 H124 L128 90 Z" class="sk-hair"/>'
+  },
+  reaper: {
+    label: 'The Toll Collector', kind: 'Graveyard',
+    tag: 'It is not here for everyone. It is here for one specific person, and it is checking the list.',
+    eye: '#9CC2D6',
+    names: [['The Toll','Vesper','The Long','Ossuary','The Quiet'],['Collector','Bell','Walk Home','Warden','Arithmetic']],
+    skin: ['Skull mask, buried in dirt overnight, then dry-brushed bone and umber','Black robe with cheesecloth over-layer, torched at the hem (adult)','Skeleton hands wired to the arm ends'],
+    prop: 'Scythe from a broom handle + foil-wrapped foam blade',
+    sound: 'One low bell toll, a long silence, then whispering under the audio floor',
+    move: 'the head turn that finds you, then the arm that points',
+    headwear: '<path d="M110 66 Q74 68 72 118 Q72 142 84 152 L136 152 Q148 142 148 118 Q146 68 110 66 Z" class="sk-hair"/>'
+  },
+  doll: {
+    label: 'Porcelain', kind: 'Nursery',
+    tag: 'It was on the shelf when you went to bed. It is closer now. It has always been closer now.',
+    eye: '#C9536B',
+    names: [['Miss','Little','Sweet','Baby','Mother’s'],['Perish','Annabeth','Hush','Winnow','Good Girl']],
+    skin: ['Doll head enlarged with paper mache, glazed white, then cracks inked in','Hairline cracks: fine-tip marker under a gloss coat, never over','Pinafore dress, hem stained with weak coffee'],
+    prop: 'A second, smaller doll it is holding by the ankle',
+    sound: 'Wind-up music box, a giggle pitched down 30%, then the box winding itself',
+    move: 'the head snap — no travel, no warning',
+    headwear: '<path d="M110 72 Q74 74 74 122 Q74 138 82 146 L138 146 Q146 138 146 122 Q146 74 110 72 Z" class="sk-hair"/>'
+  },
+  butcher: {
+    label: 'The Meat Locker', kind: 'Slaughterhouse',
+    tag: 'Big, unhurried, and completely uninterested in whether you run.',
+    eye: '#C4402F',
+    names: [['The Cleaver','Hollis','The Hook','Gristle','Cold Storage'],['of Aisle Six','Butchery','Man','& Sons','Number Four']],
+    skin: ['Burlap-and-leather stitched mask, no eye holes cut symmetrically','Rubber apron, splattered from a distance with thinned red — never poured','Forearms padded with pool noodle under a rolled work shirt'],
+    prop: 'Foam cleaver, edge dry-brushed silver, spine left dull',
+    sound: 'A bandsaw starting, meat hitting steel, breathing through a mask',
+    move: 'the single forward lunge',
+    headwear: '<path d="M110 68 Q80 70 80 96 L140 96 Q140 70 110 68 Z" class="sk-hair"/><path d="M80 96 L74 116 H146 L140 96 Z" class="sk-hair"/>'
+  },
+  witch: {
+    label: 'Bog Hag', kind: 'Swamp',
+    tag: 'She has been in that water long enough that the water is mostly her now.',
+    eye: '#6BA396',
+    names: [['Mother','The Bog','Gran','The Drowned','Sister'],['Mireweed','Hag','Bramble','Wife','Nine-Fingers']],
+    skin: ['Old-hag latex mask, green-black wash pooled in every wrinkle','Cheesecloth robe dyed with tea and swamp-green, dried stiff','Spanish moss and real twigs hot-glued into the hair'],
+    prop: 'Gnarled staff + a hanging bundle of bone-white sticks',
+    sound: 'Bubbling water, a wet cackle, insects that stop all at once',
+    move: 'the lean in close, cackling',
+    headwear: '<ellipse cx="110" cy="88" rx="48" ry="7" class="sk-hair"/><path d="M110 30 L96 88 H126 Z" class="sk-hair"/>'
+  },
+  undertaker: {
+    label: 'The Undertaker', kind: 'Victorian',
+    tag: 'Impeccably polite. Already has your measurements.',
+    eye: '#E2DACA',
+    names: [['Mr.','The Honorable','Silas','The Parlor','Undertaker'],['Crane','Ashgrove','Mourn','Attendant','Quill']],
+    skin: ['Pale, waxy mask — flesh latex with a thin blue-grey glaze','Tailcoat and cravat from a thrift shop, aged with sandpaper at the cuffs','White gloves, one finger left conspicuously empty'],
+    prop: 'Pocket watch on a chain + a folded black umbrella',
+    sound: 'A single organ chord, a pocket watch ticking, then a soft "ah, there you are"',
+    move: 'the deliberate turn and the tip of the hat',
+    headwear: '<rect x="72" y="82" width="76" height="8" rx="2" class="sk-hair"/><rect x="90" y="44" width="40" height="40" class="sk-hair"/>'
+  },
+  rusted: {
+    label: 'Static', kind: 'Broken Animatronic',
+    tag: 'The pizza place closed in 1987. Something in the back room still runs its show at 6 p.m.',
+    eye: '#D98A2B',
+    names: [['Unit','Static','Bandit','Mr. Marbles','Cassette'],['Seven','the Bear','Reboot','Night Shift','No Signal']],
+    skin: ['Mascot suit, deliberately torn to show the frame — the armature IS the costume','Exposed sections painted steel, then rust-stippled with a sponge','One eye socket empty, wires spilling, LED loose in the gap'],
+    prop: 'A cracked "SHOWTIME 6:00" plastic sign',
+    sound: 'Servo whine, a jingle warping off-speed, tape hiss, then silence',
+    move: 'the glitch — three stutter-steps of the same motion',
+    headwear: '<circle cx="78" cy="108" r="12" class="sk-hair"/><circle cx="142" cy="108" r="12" class="sk-hair"/><path d="M108 82 h4 v-22 h-4 Z" class="sk-hair"/><circle cx="110" cy="55" r="6" class="sk-hair"/>'
+  }
+};
+
+/* ---------------- SCALES ---------------- */
+const SCALES = {
+  tabletop: {
+    label: 'Tabletop',  d: '18 in · porch shelf',  h: '18 in', hrs: 6,  diff: 1,  scare: 1,
+    note: 'Small enough to build on a desk and finish in a weekend. Start here if this is your first animatronic — everything you learn transfers straight up to a life-size build.',
+    servo: 'sg90', frame: 'foam'
+  },
+  half: {
+    label: 'Half-Scale', d: '3 ft · crouching',   h: '3 ft',  hrs: 14, diff: 2, scare: 2,
+    note: 'The sweet spot. A 3-foot prop crouched low reads much bigger in the dark than it measures, and every part still fits in a normal budget.',
+    servo: 'mg996', frame: 'pvc'
+  },
+  full: {
+    label: 'Life-Size',  d: '6 ft · stands over you', h: '6 ft', hrs: 28, diff: 3, scare: 3,
+    note: 'This is a real fabrication project — a weighted base, a braced frame, and torque you have to respect. Budget several weekends and do not skip the base weight.',
+    servo: 'ds3218', frame: 'pvc'
+  }
+};
+
+/* ---------------- MOTION AXES ---------------- */
+const MOTIONS = {
+  pan: {
+    label: 'Head turn', d: 'Looks left and right', joint: 'j-neck', diff: 1, scare: 2, hrs: 2,
+    beat: 'Head turns 60° and holds — it has picked someone.',
+    parts: s => [[SCALES[s].servo,1],['bracket',1],['horn',1], s!=='tabletop'?['lazysusan',1]:null],
+    pin: 'Head pan servo',
+    step: 'Mount the pan servo <b>upright inside the neck</b>, horn pointing up, and bolt the head plate to the horn. On a 3 ft or 6 ft prop, carry the head\'s weight on a lazy-susan bearing and let the servo only <em>steer</em> it — a servo that also holds the weight will strip its gears in one night.'
+  },
+  nod: {
+    label: 'Head nod / drop', d: 'Tilts down, snaps up', joint: 'j-neck', diff: 2, scare: 3, hrs: 2,
+    beat: 'Head drops forward, then snaps up to face level.',
+    parts: s => [[SCALES[s].servo,1],['bracket',1],['rod',1],['spring',1]],
+    pin: 'Head nod servo',
+    step: 'Put the nod servo <b>behind the neck</b> and drive the head with a short pushrod so the servo isn\'t fighting gravity at full extension. Add a light return spring — it takes load off the gears and makes the snap-up faster than the servo alone.'
+  },
+  jaw: {
+    label: 'Jaw', d: 'Talks along with the audio', joint: 'j-neck', diff: 2, scare: 2, hrs: 3,
+    beat: 'Jaw opens on every syllable of the line.',
+    parts: () => [['sg90',1],['rod',1],['spring',1],['horn',1]],
+    pin: 'Jaw servo',
+    step: 'Cut the mask\'s jaw free with a hobby knife, hinge it with a short piece of steel rod through both cheeks, and drive it with a micro servo and a pushrod hidden behind the chin. <b>Give it a hard stop</b> so the servo can never pull the jaw past the mask.'
+  },
+  arms: {
+    label: 'Arms raise', d: 'Both arms come up at you', joint: 'j-shL', joint2: 'j-shR', diff: 2, scare: 3, hrs: 4,
+    beat: 'Both arms sweep up and forward, reaching.',
+    parts: s => [[SCALES[s].servo,2],['bracket',2],['horn',2], s==='full'?['rod',1]:null],
+    pin: 'Arm servos (both, wired parallel)',
+    step: 'Run <b>both arms off one signal</b> — wire the two servos to the same output and mount them mirrored, so one gets a reversed angle in code. Keep the arms light: pool noodle over PVC, gloves stuffed with batting. Heavy arms are what kill servos.'
+  },
+  lean: {
+    label: 'Torso lunge', d: 'Whole body pitches forward', joint: 'j-hip', diff: 3, scare: 3, hrs: 5,
+    beat: 'Entire torso pitches forward 20° — the lunge.',
+    parts: s => s === 'tabletop'
+      ? [['mg996',1],['bracket',1],['rod',1],['spring',1]]
+      : [['wiper',1],['linkage',1],['psu12',1],['relay',1],['rod',1],['spring',1],['sandbag',1]],
+    pin: 'Torso motor relay',
+    pinFor: s => s === 'tabletop' ? 'Torso servo' : 'Torso motor relay',
+    step: 'At 3 ft and up this is a <b>wiper motor, not a servo</b> — it\'s geared slow, unbelievably strong, and runs on the same 12 V as everything else. Hinge the torso at the hips with a bolt through the PVC, drive it with a crank arm and pushrod, and <b>weight the base</b> so the prop lunges instead of tipping over on someone.'
+  },
+  drop: {
+    label: 'Crouch and rise', d: 'Hides low, stands up fast', joint: 'j-hip', diff: 3, scare: 3, hrs: 6,
+    beat: 'Rises from crouch to full height in under a second.',
+    parts: s => [['wiper',1],['linkage',1],['psu12',1],['relay',1],['rod',2],['spring',2],['sandbag',2],['lumber',2]],
+    pin: 'Lift motor relay',
+    step: 'The frame rides in a <b>vertical slot cut in two uprights</b>, driven by a wiper-motor crank. Counterweight or spring-assist most of the prop\'s weight so the motor only has to move the difference — and put a physical stop at the top of travel so it cannot drive itself apart. This is the hardest axis on the sheet; build it last.'
+  }
+};
+
+/* ---------------- EFFECTS ---------------- */
+const EFFECTS = {
+  eyes: {
+    label: 'Glowing eyes', d: 'Snap on at the trigger', diff: 1, scare: 2, hrs: 1,
+    beat: 'Eyes snap from dim to full.',
+    parts: s => s === 'tabletop' ? [['led',1],['mosfet',1]] : [['ring',1],['mosfet',1],['hookup',1]],
+    pin: 'Eye LEDs (through MOSFET)',
+    step: 'Drill the mask\'s eyes from the <b>inside out</b> so the latex tears outward and hides the hole edge. Set the LEDs back about an inch — recessed eyes glow from a socket instead of looking like two bulbs glued to a face. Never drive LEDs straight off an Arduino pin; use the MOSFET.'
+  },
+  sound: {
+    label: 'Sound & voice', d: 'Plays a track on trigger', diff: 2, scare: 3, hrs: 3,
+    beat: 'Audio track fires — the line, then the laugh.',
+    parts: s => s === 'full'
+      ? [['dfplayer',1],['sd',1],['amp20',1],['spk20',1],['hookup',1]]
+      : [['dfplayer',1],['sd',1],['amp',1],['spk',1],['hookup',1]],
+    pin: 'DFPlayer Mini (serial)',
+    step: 'Name your MP3s <span class="mono">0001.mp3</span>, <span class="mono">0002.mp3</span> in a folder called <span class="mono">/mp3</span> on the card — the DFPlayer is picky about this and silently does nothing if you get it wrong. <b>Put the speaker at the prop\'s head, not in the base.</b> Sound coming from the floor kills the illusion instantly.'
+  },
+  fog: {
+    label: 'Fog burst', d: 'Triggers a fog machine', diff: 2, scare: 2, hrs: 2,
+    beat: 'Fog machine fires a 2-second burst at the feet.',
+    parts: () => [['fog',1],['relay',1],['hookup',1]],
+    pin: 'Fog machine relay',
+    step: 'Do <b>not</b> cut into the fog machine\'s power cord. Open its little <em>remote</em> jack instead — the remote is just a switch, so wire your relay across those two low-voltage contacts and the Arduino can press the button for you. Fog needs 60+ seconds to reheat, so lock the effect out between scares or it will misfire on the best guest of the night.'
+  },
+  strobe: {
+    label: 'Strobe flash', d: 'Freeze-frames the motion', diff: 1, scare: 3, hrs: 1,
+    beat: 'Strobe fires — motion reads as stop-motion.',
+    parts: () => [['strobe',1],['relay',1]],
+    pin: 'Strobe relay',
+    step: 'A strobe is the cheapest scare multiplier on this sheet: it chops smooth servo motion into jerky frames and makes a $9 servo look like a $400 prop. Run it for <b>under two seconds</b>. Post a visible warning sign — strobes can trigger seizures, and that is not a scare, that is an ambulance.'
+  }
+};
+
+/* ---------------- TRIGGERS ---------------- */
+const TRIGGERS = {
+  pir: {
+    label: 'Motion sensor', d: 'Fires when someone walks up', diff: 1, scare: 2, hrs: 1,
+    parts: () => [['pir',1]], pin: 'PIR sensor OUT',
+    fire: 'PIR detects motion at ~12 ft.',
+    viz: '<path d="M110 300 L38 250 A88 88 0 0 0 182 250 Z" class="trigger-fill"/><path d="M110 300 L38 250 M110 300 L182 250" class="trigger-viz"/><text class="sk-note" x="24" y="244">PIR ZONE</text>',
+    step: 'Aim the PIR <b>across the path, not down it</b> — these sensors detect movement crossing their view far better than movement coming straight at them. Turn the sensitivity pot down until it stops firing at blowing leaves, and set its delay to minimum so your code owns the timing.'
+  },
+  mat: {
+    label: 'Step pad', d: 'Fires when they step on it', diff: 1, scare: 3, hrs: 2,
+    parts: () => [['mat',1],['hookup',1]], pin: 'Mat switch (to GND)',
+    fire: 'Guest steps on the pad — contact closes.',
+    viz: '<rect x="46" y="300" width="128" height="18" rx="2" class="trigger-fill"/><rect x="46" y="300" width="128" height="18" rx="2" class="trigger-viz"/><text class="sk-note" x="24" y="296">STEP PAD</text>',
+    step: 'A step pad gives you <b>exact</b> timing — you know precisely where they are. Build one for a couple dollars: two sheets of cardboard, aluminum foil taped to the facing sides, a foam ring holding them apart. Step, foil touches, circuit closes. Tape it under a doormat and it disappears.'
+  },
+  remote: {
+    label: 'Handheld remote', d: 'You fire it yourself', diff: 1, scare: 3, hrs: 1,
+    parts: () => [['remote',1]], pin: '433 MHz receiver DATA',
+    fire: 'You press the button from the shadows.',
+    viz: '<rect x="168" y="272" width="16" height="26" rx="3" class="trigger-fill"/><rect x="168" y="272" width="16" height="26" rx="3" class="trigger-viz"/><path d="M176 272 v-12" class="trigger-viz"/><text class="sk-note" x="140" y="312">REMOTE</text>',
+    step: 'Nothing beats a human on the button. You can let the nervous kid walk past untouched and absolutely nail the older kid who says "it\'s not even real." <b>Hide where you can see faces</b>, not backs, and keep a second charged battery in your pocket.'
+  },
+  timer: {
+    label: 'Timed loop', d: 'Runs on its own every 30 s', diff: 1, scare: 1, hrs: 1,
+    parts: () => [], pin: '(none — software timer)',
+    fire: 'Loop timer reaches zero.',
+    viz: '<circle cx="176" cy="286" r="16" class="trigger-fill"/><circle cx="176" cy="286" r="16" class="trigger-viz"/><path d="M176 286 v-10 M176 286 l7 5" class="trigger-viz"/><text class="sk-note" x="150" y="316">30 s LOOP</text>',
+    step: 'The cheapest trigger — zero parts. It is also the weakest, because guests learn the rhythm and time their walk past it. Use a loop for <b>ambient</b> props in the background and save a real sensor for the one prop meant to actually get someone.'
+  }
+};
+
+/* =============================================================
+   STATE
+   ============================================================= */
+const DEFAULT = {
+  name: '', theme: 'scarecrow', scale: 'half',
+  motions: ['pan', 'nod'], effects: ['eyes', 'sound'], trigger: 'pir'
+};
+let S = load();
+
+function load() {
+  try {
+    const raw = localStorage.getItem('propshop.v1');
+    if (!raw) return { ...DEFAULT };
+    const p = JSON.parse(raw);
+    return {
+      name: typeof p.name === 'string' ? p.name : '',
+      theme: THEMES[p.theme] ? p.theme : DEFAULT.theme,
+      scale: SCALES[p.scale] ? p.scale : DEFAULT.scale,
+      motions: Array.isArray(p.motions) ? p.motions.filter(k => MOTIONS[k]) : [...DEFAULT.motions],
+      effects: Array.isArray(p.effects) ? p.effects.filter(k => EFFECTS[k]) : [...DEFAULT.effects],
+      trigger: TRIGGERS[p.trigger] ? p.trigger : DEFAULT.trigger
+    };
+  } catch (e) { return { ...DEFAULT }; }
+}
+let saveTimer;
+function save() {
+  try { localStorage.setItem('propshop.v1', JSON.stringify(S)); } catch (e) { /* private mode */ }
+  const el = $('#saved');
+  el.classList.add('on');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => el.classList.remove('on'), 1400);
+}
+
+const $  = (q, r = document) => r.querySelector(q);
+const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+const money = n => '$' + n.toLocaleString('en-US');
+
+/* Some axes change hardware with scale — a tabletop torso is a servo,
+   a life-size torso is a wiper motor on a relay. */
+const axisPin = (m, scale) => (m.pinFor ? m.pinFor(scale) : m.pin);
+const isMotorAxis = (m, scale) => /relay/i.test(axisPin(m, scale));
+
+/* =============================================================
+   BUILD THE CONTROLS
+   ============================================================= */
+function chip(group, key, title, desc, extra = '', type = 'radio', swatch = '') {
+  const checked = type === 'radio'
+    ? S[group] === key
+    : S[group].includes(key);
+  return `<label class="chip">
+    <input type="${type}" name="${group}" value="${esc(key)}"${checked ? ' checked' : ''}>
+    ${swatch ? `<span class="swatch" style="background:${swatch}"></span>` : ''}
+    <span class="t">${title}</span>
+    <span class="d">${desc}</span>
+    ${extra}
+  </label>`;
+}
+
+function renderControls() {
+  $('#themes').innerHTML = Object.entries(THEMES)
+    .map(([k, t]) => chip('theme', k, esc(t.label), esc(t.kind), '', 'radio', t.eye)).join('');
+
+  $('#scales').innerHTML = Object.entries(SCALES)
+    .map(([k, s]) => chip('scale', k, esc(s.label), esc(s.d))).join('');
+
+  $('#motions').innerHTML = Object.entries(MOTIONS)
+    .map(([k, m]) => chip('motions', k, esc(m.label), esc(m.d),
+      `<span class="lvl">${'●'.repeat(m.diff)}${'○'.repeat(3 - m.diff)} difficulty</span>`, 'checkbox')).join('');
+
+  $('#effects').innerHTML = Object.entries(EFFECTS)
+    .map(([k, e]) => chip('effects', k, esc(e.label), esc(e.d),
+      `<span class="lvl">${'●'.repeat(e.diff)}${'○'.repeat(3 - e.diff)} difficulty</span>`, 'checkbox')).join('');
+
+  $('#triggers').innerHTML = Object.entries(TRIGGERS)
+    .map(([k, t]) => chip('trigger', k, esc(t.label), esc(t.d))).join('');
+
+  $('#propname').value = S.name;
+}
+
+document.addEventListener('change', e => {
+  const i = e.target;
+  if (!i.name) return;
+  if (i.type === 'radio' && ['theme','scale','trigger'].includes(i.name)) {
+    S[i.name] = i.value; render(); save();
+  } else if (i.type === 'checkbox' && ['motions','effects'].includes(i.name)) {
+    const set = new Set(S[i.name]);
+    i.checked ? set.add(i.value) : set.delete(i.value);
+    // keep catalog order, not click order
+    const order = i.name === 'motions' ? Object.keys(MOTIONS) : Object.keys(EFFECTS);
+    S[i.name] = order.filter(k => set.has(k));
+    render(); save();
+  }
+});
+
+$('#propname').addEventListener('input', e => {
+  S.name = e.target.value.slice(0, 48);
+  renderSpec(compute()); save();
+});
+
+/* =============================================================
+   COMPUTE — the whole order derives from S
+   ============================================================= */
+function compute() {
+  const th = THEMES[S.theme], sc = SCALES[S.scale];
+  const motions = S.motions.map(k => MOTIONS[k]);
+  const effects = S.effects.map(k => EFFECTS[k]);
+  const trig = TRIGGERS[S.trigger];
+
+  /* ---- bill of materials ---- */
+  const bom = new Map();
+  const add = (id, qty, why) => {
+    if (!id || !P[id]) return;
+    const e = bom.get(id) || { ...P[id], qty: 0, why: [] };
+    e.qty += qty;
+    if (why && !e.why.includes(why)) e.why.push(why);
+    bom.set(id, e);
+  };
+
+  // frame — scales with size
+  if (sc.frame === 'foam') {
+    add('lumber', 1, 'Base and spine');
+    add('plywood', 1, 'Weighted base');
+    add('screws', 1, 'Assembly');
+    add('noodle', 2, 'Bulking out the body');
+  } else {
+    const pvcLen = S.scale === 'full' ? 4 : 2;
+    add('pvc', pvcLen, 'Skeleton');
+    add('pvcfit', S.scale === 'full' ? 16 : 10, 'Skeleton joints');
+    add('pvcflange', 2, 'Frame to base');
+    add('cement', 1, 'Permanent joints only');
+    add('plywood', 1, 'Weighted base');
+    add('wire', 1, 'Body shape under the costume');
+    add('noodle', S.scale === 'full' ? 4 : 2, 'Bulking out limbs');
+    add('screws', 1, 'Assembly');
+    add('lumber', S.scale === 'full' ? 2 : 1, 'Base bracing');
+  }
+  add('zip', 1, 'Everything');
+  add('gtape', 1, 'Everything');
+  if (S.scale === 'full') add('sandbag', 2, 'Keeping it upright');
+
+  // motion
+  motions.forEach(m => (m.parts(S.scale) || []).forEach(p => p && add(p[0], p[1], m.label)));
+  // effects
+  effects.forEach(e => (e.parts(S.scale) || []).forEach(p => p && add(p[0], p[1], e.label)));
+  // trigger
+  (trig.parts() || []).forEach(p => p && add(p[0], p[1], trig.label));
+
+  // controller + power — always
+  add('nano', 1, 'The brain');
+  add('jumper', 1, 'Prototyping');
+  add('perf', 1, 'Permanent wiring');
+  add('hookup', 1, 'Permanent wiring');
+  add('heat', 1, 'Insulating every joint');
+  add('toggle', 1, 'On/off without unplugging');
+  add('box', 1, 'Weatherproofing the electronics');
+  add('fuse', 1, 'Fire prevention');
+  add('gfci', 1, 'Outdoor power');
+
+  const servoCount = motions.reduce((n, m) => {
+    if (!m.joint || isMotorAxis(m, S.scale)) return n;
+    return n + (m.label === 'Arms raise' ? 2 : 1);
+  }, 0);
+  if (servoCount >= 4) add('pca', 1, 'Driving 4+ servos cleanly');
+  if (servoCount > 0) add('psu5', 1, 'Servo power — never from USB');
+  if (bom.has('psu12') && bom.has('psu5')) add('buck', 1, 'One supply, two voltages');
+
+  // skin & finish — theme driven
+  add('mask', 1, th.label);
+  add('hands', 1, 'Visible hands sell it');
+  add('costume', 1, th.label);
+  add('acrylic', 1, 'Aging and detail');
+  add('spray', 1, 'Base coats');
+  add('glue', 1, 'Everything');
+  add('clear', 1, 'Sealing paint against weather');
+  add('props', 1, th.prop);
+  if (['scarecrow','butcher'].includes(S.theme)) add('burlap', 1, 'Head and wrappings');
+  if (['reaper','witch','undertaker','doll'].includes(S.theme)) add('cheese', 1, 'Aged fabric layer');
+  if (['scarecrow','witch','reaper'].includes(S.theme)) add('moss', 1, 'Hair and texture');
+  if (['witch','butcher','clown'].includes(S.theme)) add('mud', 1, 'Monster mud texture');
+
+  const GROUPS = ['Frame', 'Motion', 'Electronics', 'Skin & Finish'];
+  const rows = [...bom.values()].map(e => ({ ...e, line: e.qty * e.c }));
+  const total = rows.reduce((n, r) => n + r.line, 0);
+
+  /* ---- ratings ---- */
+  const diff = Math.min(5, Math.round(
+    sc.diff + motions.reduce((n,m)=>n+m.diff,0)*0.55 + effects.reduce((n,e)=>n+e.diff,0)*0.3
+  ));
+  const scare = Math.max(1, Math.min(5, Math.round(
+    sc.scare + motions.reduce((n,m)=>n+m.scare,0)*0.45 + effects.reduce((n,e)=>n+e.scare,0)*0.4
+      + (trig.scare - 2) * 0.6
+  )));
+  const hrs = sc.hrs
+    + motions.reduce((n,m)=>n+m.hrs,0)
+    + effects.reduce((n,e)=>n+e.hrs,0)
+    + trig.hrs;
+
+  return { th, sc, motions, effects, trig, rows, GROUPS, total, diff, scare, hrs, servoCount };
+}
+
+/* =============================================================
+   SHOW SEQUENCE
+   ============================================================= */
+function sequence(C) {
+  const b = [];
+  const has = k => S.motions.includes(k);
+  const hasE = k => S.effects.includes(k);
+
+  b.push({ t: '—', l: 'Idle', c: hasE('eyes')
+    ? 'Eyes at 15% brightness, breathing slowly. Servos at home position. Waiting.'
+    : 'Servos at home position. Dark. Waiting.' });
+  b.push({ t: '0.00', l: 'Trigger', c: C.trig.fire, key: true });
+  b.push({ t: '0.00', l: 'Hold', c: 'Nothing happens. This silence is the whole trick — do not shorten it.', key: true });
+
+  let t = 0.45;
+  const push = (dt, l, c, key) => { t += dt; b.push({ t: t.toFixed(2), l, c, key }); };
+
+  if (hasE('eyes'))   push(0, 'Eyes', 'Eyes snap from 15% to full. Nothing else moves yet.', true);
+  if (hasE('strobe')) push(0.1, 'Strobe', 'Strobe starts — from here every movement reads as stop-motion.');
+  if (hasE('fog'))    push(0.05, 'Fog', 'Fog relay closes for 2 s. Fog rolls out at floor level.');
+  if (has('drop'))    push(0.15, 'Lift', MOTIONS.drop.beat, true);
+  if (has('pan'))     push(0.35, 'Pan', MOTIONS.pan.beat, true);
+  if (has('nod'))     push(0.3,  'Nod', MOTIONS.nod.beat);
+  if (has('lean'))    push(0.25, 'Lunge', MOTIONS.lean.beat, true);
+  if (has('arms'))    push(0.1,  'Arms', MOTIONS.arms.beat);
+  if (hasE('sound'))  push(0.15, 'Audio', `Track 0001 fires: ${C.th.sound}.`, true);
+  if (has('jaw'))     push(0.05, 'Jaw', 'Jaw drives off the audio — open on syllables, closed on silence.');
+
+  push(2.2, 'Sustain', 'Hold the pose. Let them get all the way out of frame before you release it.');
+  push(1.4, 'Reset', 'Every axis returns to home, slowly. Eyes fade back to 15%.');
+  push(0.8, 'Lockout', S.trigger === 'timer'
+    ? 'Wait out the rest of the 30 s loop.'
+    : `Ignore the trigger for ${C.effects.some(e=>e.label==='Fog burst') ? 60 : 20} s${C.effects.some(e=>e.label==='Fog burst') ? ' — the fog machine needs to reheat' : ' so a crowd cannot machine-gun it'}.`);
+
+  return b;
+}
+
+/* =============================================================
+   PIN MAP
+   ============================================================= */
+function pinmap(C) {
+  const pins = [];
+  let d = 5;
+  const usePCA = C.servoCount >= 4;
+  let ch = 0;
+
+  pins.push({ p: 'D2', t: C.trig.pin, n: C.trig.label === 'Timed loop'
+    ? 'No wiring — the sketch counts to 30 s on its own.'
+    : 'Signal in. PIR and the 433 receiver run on 5 V; a mat switch just closes to GND.' });
+
+  C.motions.forEach(m => {
+    if (!m.joint) return;
+    const isArms = m.label === 'Arms raise';
+    const pin = axisPin(m, S.scale);
+    if (isMotorAxis(m, S.scale)) {
+      pins.push({ p: `D${d++}`, t: pin, n: 'Relay IN. The wiper motor runs on 12 V — it never touches an Arduino pin.' });
+    } else if (usePCA) {
+      pins.push({ p: `PCA ch${ch++}${isArms ? `, ch${ch++}` : ''}`, t: pin, n: 'Servo signal off the driver board. Board talks to the Nano on A4/A5.' });
+    } else {
+      pins.push({ p: `D${d++}`, t: pin, n: isArms ? 'One pin, both servos. Mirror the angle for the second arm in code.' : 'Servo signal only — power comes from the 5 V supply.' });
+    }
+  });
+
+  if (S.effects.includes('eyes'))   pins.push({ p: `D${d++}`, t: EFFECTS.eyes.pin, n: 'PWM pin → MOSFET gate → LED ground. Lets you fade the eyes.' });
+  if (S.effects.includes('sound'))  pins.push({ p: `D${d++} / D${d++}`, t: EFFECTS.sound.pin, n: 'SoftwareSerial RX/TX. Put a 1 kΩ resistor in the Arduino→DFPlayer line.' });
+  if (S.effects.includes('fog'))    pins.push({ p: `D${d++}`, t: EFFECTS.fog.pin, n: 'Relay IN. Switches the fog machine\'s low-voltage remote contacts.' });
+  if (S.effects.includes('strobe')) pins.push({ p: `D${d++}`, t: EFFECTS.strobe.pin, n: 'Relay IN. The strobe stays on its own 120 V cord.' });
+  if (usePCA) pins.push({ p: 'A4 / A5', t: 'PCA9685 SDA / SCL', n: 'I²C to the servo driver board.' });
+  pins.push({ p: 'GND', t: 'Common ground — all of it', n: 'The single most common failure: the Arduino ground and the power supply ground MUST be joined, or nothing works and you will lose an evening.' });
+  return pins;
+}
+
+/* =============================================================
+   BUILD DIRECTIONS
+   ============================================================= */
+function directions(C) {
+  const has = k => S.motions.includes(k);
+  const hasE = k => S.effects.includes(k);
+  const ph = [];
+  const li = (s, tip) => `<li>${s}${tip ? `<span class="tip">${tip}</span>` : ''}</li>`;
+
+  /* 1 — brain first */
+  ph.push({ t: 'Test the brain on the bench', h: '2–3 hrs', steps: [
+    li('Wire the Arduino, <b>one servo, and the trigger</b> on a breadboard. No frame. No costume. Nothing glued.',
+       'Every builder who skips this ends up taking a finished prop apart to fix a $3 sensor.'),
+    li('Load the sketch from Section F and confirm the trigger fires the servo. Get this working before you cut a single piece of pipe.'),
+    li('Run a <b>sweep test</b> on each servo: drive it slowly from 0° to 180° and write down where it starts hitting its limits. Those numbers go into your code as the real min and max.',
+       'Servos vary. The horn position on yours is not the horn position in any tutorial.'),
+    hasE('sound') ? li('Format the microSD as FAT32, make a folder called <span class="mono">/mp3</span>, drop in <span class="mono">0001.mp3</span>, and confirm it plays through the amp and speaker.') : '',
+    li('Power the servos from the <b>5 V supply, not the USB port</b>. Join the supply ground to the Arduino ground. A servo pulling current through a laptop USB port browns out the board mid-move.')
+  ]});
+
+  /* 2 — skeleton */
+  const frame = C.sc.frame === 'foam';
+  ph.push({ t: frame ? 'Build the body' : 'Build the skeleton', h: frame ? '2 hrs' : (S.scale === 'full' ? '6 hrs' : '4 hrs'), steps: [
+    li(`Cut the plywood base <b>${S.scale === 'full' ? '24 x 24 in' : S.scale === 'half' ? '18 x 18 in' : '12 x 12 in'}</b> and screw the flanges down at the center. <span class="tag adult">ADULT</span>`,
+       'The base must be wider than you think. A prop that lunges is trying to fall over, and the base is the only thing arguing.'),
+    frame
+      ? li('Build the torso and head core from a furring strip and pool noodle, screwed to the base. Keep it light — a tabletop prop should be liftable one-handed.')
+      : li(`Cut PVC to a ${C.sc.h} standing height: one spine, one shoulder bar, two arms, plus a hip section. <b>Dry-fit everything first.</b> <span class="tag adult">ADULT</span>`,
+           'Only cement the joints you are certain about. Friction-fit joints let you take the whole thing apart to fix what you got wrong — and you will get something wrong.'),
+    li('<b>Leave the joints that move unglued and unbraced.</b> Bolt them instead, with a nylon washer between the moving faces so they pivot smoothly.'),
+    !frame ? li('Shape the body with chicken wire over the frame and zip-tie it every few inches. Fold every cut wire end back on itself. <span class="tag adult">ADULT</span>',
+       'Cut chicken wire leaves needle-sharp ends. Fold them in now, not after you find one with your hand.') : '',
+    li('Stand it up and <b>push it</b> — hard, at head height. If it rocks, add weight to the base or widen it. Do this before there is anything expensive mounted on it.')
+  ]});
+
+  /* 3 — motion */
+  ph.push({ t: 'Mount the motion', h: `${C.motions.reduce((n,m)=>n+m.hrs,0)} hrs`, steps: [
+    li('Mount every servo <b>so you can still reach its screws</b> after the costume is on. You will be adjusting these all season.'),
+    ...C.motions.map(m => li(`<b>${esc(m.label)}.</b> ${m.step}`)),
+    li('With the mechanism assembled but <b>unpowered</b>, move every joint by hand through its full travel. Anything that binds, rubs, or catches gets fixed now.',
+       'A servo will happily destroy itself against a joint that sticks. Your hand is the safety test.'),
+    li('Now power it and run the sequence at <b>half speed</b>. Watch for the frame flexing, the base lifting, or wires getting pinched at the shoulders.')
+  ]});
+
+  /* 4 — wiring */
+  ph.push({ t: 'Wire it for real', h: '3–4 hrs', steps: [
+    li('Rebuild the breadboard circuit on perfboard with screw terminals, following the pin map in Section E. <b>Solder every connection.</b> <span class="tag adult">ADULT</span>',
+       'Dupont jumper wires are for the bench. Outdoors, in the cold, on a vibrating prop, they fall off on Halloween night specifically.'),
+    li('Heat-shrink every joint. Run all wiring <b>inside the PVC</b> where you can, and leave a service loop at each joint so moving parts never pull on a solder pad.'),
+    li('Put the fuse inline on the supply\'s positive lead, right at the supply.'),
+    li('Mount the boards in the weatherproof box with the toggle switch on the outside. <b>Cable glands or drip loops on every wire entering the box.</b>',
+       'Drill the cable holes on the bottom face. Water finds top holes.'),
+    li('<b>Every mains-voltage device stays sealed and untouched.</b> You are only ever wiring the low-voltage side. <span class="tag adult">ADULT</span>')
+  ]});
+
+  /* 5 — program */
+  ph.push({ t: 'Program the scare', h: '2–4 hrs', steps: [
+    li('Load the sketch and replace the placeholder angles with the real numbers from your sweep test in Phase 1.'),
+    li(`Tune the <b>trigger delay</b> first. Section D starts you at 0.45 s. Try 0.3, try 0.8, and keep the one that makes someone actually flinch.`),
+    li('Give the movement <b>uneven timing</b>. Real things do not move at constant speed — fast start, slow settle, or a stutter. Constant-speed servos are the single biggest tell that a prop is homemade.'),
+    hasE('sound') ? li('Sync the audio: start the track, then start the motion a beat <em>after</em>. Sound arriving before motion is what makes a head turn feel like a reaction.') : '',
+    li(`Set the lockout so it cannot re-fire immediately${hasE('fog') ? ' — 60 s minimum, because the fog machine needs to reheat' : ''}.`),
+    li('Test it on someone who has not seen it. <b>Watch their face, not the prop.</b> That is the only review that counts.')
+  ]});
+
+  /* 6 — skin */
+  ph.push({ t: `Skin it as ${esc(C.th.label)}`, h: `${S.scale === 'full' ? '6' : '4'} hrs`, steps: [
+    ...C.th.skin.map(s => li(s)),
+    li('<b>Age everything.</b> New-looking props are not scary. Thin black acrylic into a wash, brush it on, wipe the high spots off with a rag — instantly a hundred years old.',
+       'Then dry-brush: nearly-dry light paint dragged over the surface catches only the raised edges. Wash then dry-brush is the whole trick behind every good prop finish.'),
+    li('Dress it so the <b>costume hides the mechanism but never touches it.</b> Fabric that catches a servo horn will stall the servo and burn it out.'),
+    li(`Add the signature prop: ${esc(C.th.prop)}.`),
+    li('Seal the paint with matte clear coat if it will be outdoors. <span class="tag adult">ADULT</span>', 'Spray outside, in moving air, wearing a mask.')
+  ]});
+
+  /* 7 — stage */
+  ph.push({ t: 'Stage it and run the night', h: '2 hrs', steps: [
+    li(`Place it so guests see it <b>late</b>. Around a corner, behind a bush, past a distraction. ${S.trigger === 'remote' ? 'Set up your own hiding spot with a clear view of faces.' : `Aim the ${esc(C.trig.label.toLowerCase())} where they will be, not where you are standing to test it.`}`),
+    li('Light it <b>from below and behind</b>, never from the front. Front light shows them a costume; up-light and rim-light show them a shape.'),
+    li('Never put it at the top of stairs, at the edge of a step, on a narrow walk, or anywhere someone startled would back into a road. <span class="tag adult">ADULT</span>',
+       'The goal is a scream and a laugh. Someone falling is not a better scare, it is a worse night.'),
+    li('Cover the electronics box, keep every connection off the ground, and use a GFCI outlet. Bring it in if it rains.'),
+    li('Run it for 30 minutes straight before guests arrive. <b>Then put a hand on every servo.</b> Warm is fine. Hot means something is binding — find it before it fails.'),
+    li('Keep a roll of tape, a spare servo, and a screwdriver by the door. Something will come loose, and a two-minute fix beats a dead prop for the rest of the night.')
+  ]});
+
+  return ph.map((p, i) => `<div class="phase">
+    <div class="phase-head"><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${p.t}</h3><span class="meta">${p.h}</span></div>
+    <ol>${p.steps.filter(Boolean).join('')}</ol>
+  </div>`).join('');
+}
+
+/* =============================================================
+   SAFETY
+   ============================================================= */
+function safety(C) {
+  const items = [
+    '<b>An adult does the cutting.</b> PVC saw, hobby knife, drill, and any power tool — every starred step above. Not negotiable, and not a comment on your skill; it is how everyone in a real shop works.',
+    '<b>Never wire anything to house current.</b> Every 120 V device on this sheet — fog machine, strobe, power supply — stays sealed and plugs into an outlet as the manufacturer built it. You only ever wire the low-voltage side. Opening a mains device can kill you.',
+    '<b>Fuse the power supply</b> at its positive terminal. A shorted wire on an unfused 10 A supply is a fire, not a blown part.',
+    '<b>A stalled servo is a fire risk.</b> If a joint binds, the servo keeps pulling full current and gets hot enough to burn skin and melt its own case. Hand-test every joint unpowered first, and add hard stops.',
+    '<b>Solder outdoors or by an open window</b>, with an adult. The iron reaches 700 °F and looks identical hot or cold.',
+    '<b>Spray paint and clear coat outside only</b>, in moving air, with a mask on.'
+  ];
+  if (S.effects.includes('fog')) items.push('<b>Fog machines run at 400 W and get genuinely hot.</b> Three feet of clearance from anything that can burn, never on carpet or dry leaves, and never enclosed in the prop itself. Its heater will also set off smoke alarms indoors.');
+  if (S.effects.includes('strobe')) items.push('<b>Strobes can trigger seizures.</b> Post a visible warning sign at the start of your walkway, keep the flash under two seconds, and turn it off if you are asked to.');
+  if (S.motions.includes('lean') || S.motions.includes('drop')) items.push('<b>A wiper motor does not care what is in its way.</b> It is geared strong enough to break a finger and it will not stall politely. Keep hands out of the linkage, put a physical stop at each end of travel, and add a kill switch you can reach without going near the mechanism.');
+  if (S.scale === 'full') items.push('<b>A 6 ft prop that tips over lands on a child.</b> Weight the base, stake or strap it if it is outdoors, and shove-test it hard before anyone else is near it.');
+  items.push('<b>Read the crowd.</b> Little kids and some adults do not want this. Have a way to hold the trigger, and use it. Knowing when <em>not</em> to fire is the actual skill.');
+  return items.map(t => `<li>${t}</li>`).join('');
+}
+
+/* =============================================================
+   ARDUINO SKETCH
+   ============================================================= */
+function sketch(C) {
+  const has = k => S.motions.includes(k);
+  const hasE = k => S.effects.includes(k);
+  const L = [];
+  const name = (S.name || C.th.label).replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'Prop';
+
+  L.push(`// ${S.name || C.th.label} — ${C.sc.label} animatronic`);
+  L.push(`// Generated by The Prop Shop, Form PS-13.`);
+  L.push(`// Angles below are PLACEHOLDERS. Replace them with the numbers`);
+  L.push(`// from your own sweep test (Phase 1) before you mount anything.`);
+  if (hasE('sound')) {
+    L.push(`//`);
+    L.push(`// Library needed: Arduino IDE > Sketch > Include Library >`);
+    L.push(`// Manage Libraries, then search "DFRobotDFPlayerMini" and install.`);
+  }
+  L.push('');
+
+  const servoAxes = C.motions.filter(m => m.joint && !isMotorAxis(m, S.scale));
+  const motorAxes = C.motions.filter(m => isMotorAxis(m, S.scale));
+
+  if (servoAxes.length) L.push('#include <Servo.h>');
+  if (hasE('sound')) { L.push('#include <SoftwareSerial.h>'); L.push('#include <DFRobotDFPlayerMini.h>'); }
+  L.push('');
+
+  L.push('// ---- pins ----');
+  let d = 5;
+  L.push(`const int PIN_TRIGGER = 2;`);
+  const sv = [];
+  servoAxes.forEach(m => {
+    const key = m.label.toUpperCase().replace(/[^A-Z]+/g, '_').replace(/^_|_$/g, '');
+    if (m.label === 'Arms raise') { L.push(`const int PIN_ARMS    = ${d++};   // both arm servos share this pin`); sv.push(['ARMS', 'armL', 'armR']); }
+    else { L.push(`const int PIN_${key.padEnd(7)} = ${d++};`); sv.push([key, key.toLowerCase()]); }
+  });
+  motorAxes.forEach(m => L.push(`const int PIN_MOTOR   = ${d++};   // relay for the ${m.label.toLowerCase()} motor`));
+  if (hasE('eyes'))   L.push(`const int PIN_EYES    = ${d++};   // MOSFET gate (PWM)`);
+  if (hasE('sound'))  { L.push(`const int PIN_DF_RX   = ${d++};`); L.push(`const int PIN_DF_TX   = ${d++};`); }
+  if (hasE('fog'))    L.push(`const int PIN_FOG     = ${d++};   // fog machine relay`);
+  if (hasE('strobe')) L.push(`const int PIN_STROBE  = ${d++};   // strobe relay`);
+  L.push('');
+
+  L.push('// ---- timing (milliseconds) ----');
+  L.push('const unsigned long HOLD_MS    = 450;    // the pause after the trigger. THE scare.');
+  L.push('const unsigned long SUSTAIN_MS = 2200;   // how long it stays in the pose');
+  L.push(`const unsigned long LOCKOUT_MS = ${hasE('fog') ? '60000' : '20000'};  // ignore the trigger after a scare`);
+  L.push('');
+
+  if (servoAxes.length) {
+    L.push('// ---- servo travel: YOUR numbers go here ----');
+    sv.forEach(s => {
+      L.push(`const int ${s[0]}_HOME = 90;`);
+      L.push(`const int ${s[0]}_FIRE = ${s[0] === 'JAW' ? '65' : s[0] === 'ARMS' ? '35' : '150'};`);
+    });
+    L.push('');
+    L.push(sv.flatMap(s => s.slice(1)).map(n => `Servo ${n};`).join('\n'));
+    L.push('');
+  }
+  if (hasE('sound')) {
+    L.push('SoftwareSerial dfSerial(PIN_DF_RX, PIN_DF_TX);');
+    L.push('DFRobotDFPlayerMini player;');
+    L.push('');
+  }
+
+  L.push('void setup() {');
+  L.push('  pinMode(PIN_TRIGGER, INPUT);');
+  if (hasE('eyes'))   L.push('  pinMode(PIN_EYES, OUTPUT);');
+  if (hasE('fog'))    L.push('  pinMode(PIN_FOG, OUTPUT);');
+  if (hasE('strobe')) L.push('  pinMode(PIN_STROBE, OUTPUT);');
+  motorAxes.forEach(() => L.push('  pinMode(PIN_MOTOR, OUTPUT);'));
+  sv.forEach(s => {
+    if (s[0] === 'ARMS') { L.push('  armL.attach(PIN_ARMS);'); L.push('  armR.attach(PIN_ARMS);'); }
+    else L.push(`  ${s[1]}.attach(PIN_${s[0]});`);
+  });
+  if (hasE('sound')) {
+    L.push('  dfSerial.begin(9600);');
+    L.push('  player.begin(dfSerial);');
+    L.push('  player.volume(24);            // 0-30');
+  }
+  L.push('  goHome();');
+  L.push('}');
+  L.push('');
+
+  L.push('void goHome() {');
+  sv.forEach(s => {
+    if (s[0] === 'ARMS') { L.push('  armL.write(ARMS_HOME);'); L.push('  armR.write(180 - ARMS_HOME);   // mirrored'); }
+    else L.push(`  ${s[1]}.write(${s[0]}_HOME);`);
+  });
+  if (hasE('eyes')) L.push('  analogWrite(PIN_EYES, 38);     // 15% idle glow');
+  if (hasE('fog'))    L.push('  digitalWrite(PIN_FOG, LOW);');
+  if (hasE('strobe')) L.push('  digitalWrite(PIN_STROBE, LOW);');
+  motorAxes.forEach(() => L.push('  digitalWrite(PIN_MOTOR, LOW);'));
+  L.push('}');
+  L.push('');
+
+  L.push('// Move a servo over time instead of snapping. Real things accelerate.');
+  if (servoAxes.length) {
+    L.push('void sweep(Servo &s, int from, int to, int ms) {');
+    L.push('  int steps = 30;');
+    L.push('  for (int i = 0; i <= steps; i++) {');
+    L.push('    s.write(from + (long)(to - from) * i / steps);');
+    L.push('    delay(ms / steps);');
+    L.push('  }');
+    L.push('}');
+    L.push('');
+  }
+
+  L.push('void scare() {');
+  L.push('  delay(HOLD_MS);                 // <-- the silence. Do not delete this.');
+  if (hasE('eyes'))   L.push('  analogWrite(PIN_EYES, 255);    // eyes snap to full');
+  if (hasE('strobe')) L.push('  digitalWrite(PIN_STROBE, HIGH);');
+  if (hasE('fog'))    L.push('  digitalWrite(PIN_FOG, HIGH);');
+  if (hasE('sound'))  L.push('  player.play(1);                // /mp3/0001.mp3');
+  motorAxes.forEach(() => {
+    L.push('  digitalWrite(PIN_MOTOR, HIGH); // motor drives the throw');
+    L.push('  delay(700);');
+    L.push('  digitalWrite(PIN_MOTOR, LOW);');
+  });
+  sv.forEach(s => {
+    if (s[0] === 'ARMS') {
+      L.push('  for (int i = 0; i <= 30; i++) {');
+      L.push('    int a = ARMS_HOME + (long)(ARMS_FIRE - ARMS_HOME) * i / 30;');
+      L.push('    armL.write(a);');
+      L.push('    armR.write(180 - a);');
+      L.push('    delay(12);');
+      L.push('  }');
+    } else if (s[0] === 'JAW') {
+      L.push('  for (int i = 0; i < 6; i++) {  // jaw chatters with the line');
+      L.push('    jaw.write(JAW_FIRE);');
+      L.push('    delay(170);');
+      L.push('    jaw.write(JAW_HOME);');
+      L.push('    delay(170);');
+      L.push('  }');
+    } else {
+      L.push(`  sweep(${s[1]}, ${s[0]}_HOME, ${s[0]}_FIRE, 400);`);
+    }
+  });
+  L.push('');
+  L.push('  delay(SUSTAIN_MS);              // hold the pose');
+  if (hasE('strobe')) L.push('  digitalWrite(PIN_STROBE, LOW);');
+  if (hasE('fog'))    L.push('  digitalWrite(PIN_FOG, LOW);');
+  L.push('');
+  L.push('  // reset slowly — a fast reset shows them the trick');
+  sv.filter(s => s[0] !== 'JAW').forEach(s => {
+    if (s[0] === 'ARMS') {
+      L.push('  for (int i = 30; i >= 0; i--) {');
+      L.push('    int a = ARMS_HOME + (long)(ARMS_FIRE - ARMS_HOME) * i / 30;');
+      L.push('    armL.write(a);');
+      L.push('    armR.write(180 - a);');
+      L.push('    delay(28);');
+      L.push('  }');
+    }
+    else L.push(`  sweep(${s[1]}, ${s[0]}_FIRE, ${s[0]}_HOME, 1100);`);
+  });
+  if (hasE('eyes')) L.push('  analogWrite(PIN_EYES, 38);');
+  L.push('  goHome();');
+  L.push('}');
+  L.push('');
+
+  L.push('void loop() {');
+  if (S.trigger === 'timer') {
+    L.push('  scare();');
+    L.push('  delay(30000);                  // 30 s loop');
+  } else if (S.trigger === 'mat') {
+    L.push('  // mat switch pulls the pin LOW when stepped on');
+    L.push('  if (digitalRead(PIN_TRIGGER) == LOW) {');
+    L.push('    scare();');
+    L.push('    delay(LOCKOUT_MS);');
+    L.push('  }');
+  } else {
+    L.push('  if (digitalRead(PIN_TRIGGER) == HIGH) {');
+    L.push('    scare();');
+    L.push('    delay(LOCKOUT_MS);');
+    L.push('  }');
+  }
+  L.push('}');
+
+  return { code: L.join('\n'), file: name.slice(0, 28) + '.ino' };
+}
+
+/* Highlight the code side of each line only — otherwise "for" and "long"
+   inside a comment get keyword-coloured. */
+function highlight(src) {
+  return src.split('\n').map(line => {
+    const i = line.indexOf('//');
+    const code = i === -1 ? line : line.slice(0, i);
+    const cmt  = i === -1 ? ''   : line.slice(i);
+    let h = esc(code)
+      .replace(/(&quot;[^&]*?&quot;)/g, '<span class="s1">$1</span>')
+      .replace(/\b(const|int|void|if|for|else|unsigned|long|return|include)\b/g, '<span class="k1">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="n1">$1</span>');
+    if (cmt) h += '<span class="c1">' + esc(cmt) + '</span>';
+    return h;
+  }).join('\n');
+}
+
+/* =============================================================
+   RENDER
+   ============================================================= */
+function meter(v, cls) {
+  return `<span class="meter ${cls}">${[1,2,3,4,5].map(i => `<i class="${i <= v ? 'f' : ''}"></i>`).join('')}</span>`;
+}
+
+function renderSpec(C) {
+  const nm = S.name.trim() || C.th.label;
+  $('#spec-name').textContent = nm;
+  $('#spec-tag').textContent = C.th.tag;
+  $('#spec-hint').innerHTML = `${esc(C.sc.label)} &middot; ${C.motions.length} axes`;
+
+  const dl = ['Beginner','Easy','Moderate','Hard','Expert'][C.diff - 1] || 'Beginner';
+  const sl = ['Mild','Startling','Nasty','Vicious','Legendary'][C.scare - 1] || 'Mild';
+  $('#spec-stats').innerHTML = `
+    <div class="stat"><div class="k">Est. cost</div><div class="v">${money(C.total)}</div></div>
+    <div class="stat"><div class="k">Build time</div><div class="v">${C.hrs} <small>hrs</small></div></div>
+    <div class="stat"><div class="k">Height</div><div class="v">${esc(C.sc.h)}</div></div>
+    <div class="stat"><div class="k">Moving axes</div><div class="v">${C.motions.length}</div></div>
+    <div class="stat"><div class="k">Difficulty</div><div class="v" style="font-size:.9rem">${dl}</div>${meter(C.diff, 'cold')}</div>
+    <div class="stat"><div class="k">Scare rating</div><div class="v" style="font-size:.9rem">${sl}</div>${meter(C.scare, '')}</div>`;
+
+  $('#spec-note').innerHTML = C.motions.length === 0
+    ? '<b>No motion selected.</b> Right now this is a statue. Pick at least one axis above — a single head turn, timed right, out-scares four axes moving at once.'
+    : `<b>${esc(C.sc.label)}:</b> ${esc(C.sc.note)} <b>Signature move:</b> ${esc(C.th.move)}.`;
+
+  $('#foot-summary').textContent =
+    `${nm} · ${C.sc.label} · ${C.motions.length} axes · ${money(C.total)} · ${C.hrs} hrs`;
+}
+
+function renderBOM(C) {
+  const body = $('#bom-body');
+  let html = '';
+  C.GROUPS.forEach(g => {
+    const rows = C.rows.filter(r => r.g === g);
+    if (!rows.length) return;
+    const sub = rows.reduce((n, r) => n + r.line, 0);
+    html += `<tr class="group-row"><td colspan="4">${esc(g)}</td><td class="num">${money(sub)}</td></tr>`;
+    rows.forEach(r => {
+      html += `<tr>
+        <td class="num">${r.qty}</td>
+        <td class="part">${r.n}</td>
+        <td class="why">${esc(r.why.join(' · ')) || '—'}</td>
+        <td class="num">${money(r.c)}</td>
+        <td class="num">${money(r.line)}</td>
+      </tr>`;
+    });
+  });
+  body.innerHTML = html;
+  $('#bom-foot').innerHTML = `<tr>
+    <td class="num">${C.rows.reduce((n,r)=>n+r.qty,0)}</td>
+    <td colspan="2">Total &mdash; buying everything new</td>
+    <td class="num"></td><td class="num">${money(C.total)}</td></tr>`;
+  $('#bom-cap').textContent = `Shopping list — ${C.rows.length} line items`;
+}
+
+function renderSequence(C) {
+  $('#sequence').innerHTML = sequence(C).map(b =>
+    `<div class="beat${b.key ? ' key' : ''}">
+      <span class="t">${b.t === '—' ? '—' : b.t + 's'}</span>
+      <span class="l">${esc(b.l)}</span>
+      <span class="c">${b.c}</span>
+    </div>`).join('');
+}
+
+function renderPins(C) {
+  $('#pin-body').innerHTML = pinmap(C).map(p =>
+    `<tr><td class="mono"><b>${esc(p.p)}</b></td><td class="part">${esc(p.t)}</td><td class="why">${p.n}</td></tr>`
+  ).join('');
+
+  const needs12 = C.rows.some(r => r.n.startsWith('12 V'));
+  $('#power-note').innerHTML = needs12
+    ? `<b>Two voltages.</b> The wiper motor wants 12 V; the Arduino, servos, and sensors want 5 V. Run one 12 V supply and drop it to 5 V with the buck converter, and <b>tie every ground together</b>. Fuse the 12 V line at the supply.`
+    : `<b>One 5 V supply, generously sized.</b> Each ${C.sc.servo === 'sg90' ? 'micro servo pulls up to 0.7 A' : 'metal-gear servo can pull 2 A under load'}, so ${C.servoCount || 1} ${C.servoCount === 1 ? 'servo' : 'servos'} plus the board is why the parts list calls for 10 A. <b>Never power servos from the USB port</b>, and join the supply ground to the Arduino ground.`;
+}
+
+function renderRig(C) {
+  const rig = $('#rig');
+  rig.style.setProperty('--eyeglow', C.th.eye);
+  rig.dataset.eyes = S.effects.includes('eyes') ? 'on' : 'off';
+  $('#headwear').innerHTML = C.th.headwear;
+  $('#trigger-viz').innerHTML = C.trig.viz;
+  $('#lbl-height').textContent = C.sc.h;
+
+  const active = new Set();
+  S.motions.forEach(k => { const m = MOTIONS[k]; active.add(m.joint); if (m.joint2) active.add(m.joint2); });
+  ['j-neck','j-shL','j-shR','j-hip'].forEach(id => $('#' + id).classList.toggle('on', active.has(id)));
+
+  const map = { pan: '#g-pan', nod: '#g-nod', jaw: '#g-jaw', lean: '#g-lean', drop: '#g-drop' };
+  Object.entries(map).forEach(([k, sel]) => {
+    const el = $(sel); if (!el) return;
+    S.motions.includes(k) ? el.setAttribute('data-on', '') : el.removeAttribute('data-on');
+  });
+  ['#g-armL', '#g-armR'].forEach(sel => {
+    const el = $(sel);
+    S.motions.includes('arms') ? el.setAttribute('data-on', '') : el.removeAttribute('data-on');
+  });
+  ['#strobe-flash', '#fog-puff'].forEach((sel, i) => {
+    const el = $(sel), key = i === 0 ? 'strobe' : 'fog';
+    S.effects.includes(key) ? el.setAttribute('data-on', '') : el.removeAttribute('data-on');
+  });
+
+  $('#rig-axes').textContent = `${C.motions.length} ${C.motions.length === 1 ? 'AXIS' : 'AXES'}`;
+  $('#rig-cost').textContent = money(C.total);
+}
+
+function render() {
+  const C = compute();
+  renderRig(C);
+  renderSpec(C);
+  renderBOM(C);
+  renderSequence(C);
+  renderPins(C);
+  const sk = sketch(C);
+  $('#code').firstElementChild.innerHTML = highlight(sk.code);
+  $('#sketch-name').textContent = sk.file;
+  $('#phases').innerHTML = directions(C);
+  $('#dir-hint').innerHTML = `7 phases &middot; ~${C.hrs} hrs`;
+  $('#safety-list').innerHTML = safety(C);
+  window.__C = C; window.__sk = sk;
+}
+
+/* =============================================================
+   INTERACTIONS
+   ============================================================= */
+$('#play').addEventListener('click', () => {
+  const rig = $('#rig');
+  rig.classList.remove('playing');
+  void rig.offsetWidth;          // restart the animation
+  rig.classList.add('playing');
+  setTimeout(() => rig.classList.remove('playing'), 4200);
+});
+
+function rollName() {
+  const t = THEMES[S.theme];
+  const a = t.names[0][Math.floor(Math.random() * t.names[0].length)];
+  const b = t.names[1][Math.floor(Math.random() * t.names[1].length)];
+  S.name = `${a} ${b}`;
+  $('#propname').value = S.name;
+  renderSpec(compute());
+  save();
+}
+$('#rollname').addEventListener('click', rollName);
+
+$('#surprise').addEventListener('click', () => {
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const some = (obj, min, max) => {
+    const keys = Object.keys(obj).sort(() => Math.random() - 0.5);
+    return keys.slice(0, min + Math.floor(Math.random() * (max - min + 1))).sort(
+      (x, y) => Object.keys(obj).indexOf(x) - Object.keys(obj).indexOf(y));
+  };
+  S.theme = pick(Object.keys(THEMES));
+  S.scale = pick(Object.keys(SCALES));
+  S.motions = some(MOTIONS, 2, 3);
+  S.effects = some(EFFECTS, 1, 3);
+  S.trigger = pick(Object.keys(TRIGGERS));
+  S.name = '';
+  renderControls(); rollName(); render(); save();
+});
+
+$('#reset').addEventListener('click', () => {
+  S = { ...DEFAULT, motions: [...DEFAULT.motions], effects: [...DEFAULT.effects] };
+  renderControls(); render(); save();
+});
+
+$('#print').addEventListener('click', () => window.print());
+
+function flash(btn, msg) {
+  const old = btn.textContent;
+  btn.textContent = msg;
+  setTimeout(() => { btn.textContent = old; }, 1600);
+}
+async function copy(text, btn, ok) {
+  try {
+    await navigator.clipboard.writeText(text);
+    flash(btn, ok);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); flash(btn, ok); }
+    catch (e2) { flash(btn, 'Press Ctrl+C'); }
+    ta.remove();
+  }
+}
+$('#copycode').addEventListener('click', e => copy(window.__sk.code, e.target, 'Copied ✓'));
+
+$('#copyall').addEventListener('click', e => {
+  const C = window.__C;
+  const nm = S.name.trim() || C.th.label;
+  const L = [];
+  L.push(`${nm.toUpperCase()} — ANIMATRONIC BUILD ORDER`);
+  L.push(`${C.th.label} · ${C.sc.label} (${C.sc.h}) · ${C.motions.length} axes`);
+  L.push(C.th.tag);
+  L.push('');
+  L.push(`Est. cost ${money(C.total)} · Build time ${C.hrs} hrs · Scare ${C.scare}/5`);
+  L.push('');
+  L.push('BILL OF MATERIALS');
+  C.GROUPS.forEach(g => {
+    const rows = C.rows.filter(r => r.g === g);
+    if (!rows.length) return;
+    L.push(`  ${g.toUpperCase()}`);
+    rows.forEach(r => L.push(`    ${String(r.qty).padStart(2)} x ${r.n}  —  ${money(r.line)}`));
+  });
+  L.push(`  TOTAL: ${money(C.total)}`);
+  L.push('');
+  L.push('SHOW SEQUENCE');
+  sequence(C).forEach(b => L.push(`  ${String(b.t).padStart(5)}  ${b.l.toUpperCase().padEnd(9)} ${b.c.replace(/<[^>]+>/g, '')}`));
+  L.push('');
+  L.push('PIN MAP');
+  pinmap(C).forEach(p => L.push(`  ${p.p.padEnd(12)} ${p.t}`));
+  L.push('');
+  L.push('BUILD DIRECTIONS');
+  const tmp = document.createElement('div');
+  tmp.innerHTML = directions(C);
+  $$('.phase', tmp).forEach(ph => {
+    L.push(`  ${$('.n', ph).textContent}  ${$('h3', ph).textContent}  (${$('.meta', ph).textContent})`);
+    $$('li', ph).forEach((li, i) => L.push(`      ${i + 1}. ${li.textContent.trim().replace(/\s+/g, ' ')}`));
+    L.push('');
+  });
+  L.push('SAFETY');
+  const st = document.createElement('div');
+  st.innerHTML = safety(C);
+  $$('li', st).forEach(li => L.push(`  - ${li.textContent.trim().replace(/\s+/g, ' ')}`));
+  L.push('');
+  L.push('--- The Prop Shop, Form PS-13 ---');
+  copy(L.join('\n'), e.target, 'Copied ✓');
+});
+
+/* docket */
+const d = new Date();
+$('#docket-date').textContent = d.toISOString().slice(0, 10);
+$('#docket-no').textContent = 'PS-' + String(Math.abs(
+  [...(S.theme + S.scale)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)
+) % 9000 + 1000);
+
+renderControls();
+render();
+</script>
